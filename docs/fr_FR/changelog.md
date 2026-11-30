@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.73 (Jee-Limad, branche alpha)
+
+## Accessibilité
+
+- Le logo de la barre de menu porte le nom de la box : le lien d'accueil est annoncé par les lecteurs d'écran. Les icônes purement décoratives ne sont plus lues. Rien ne change à l'écran.
+
 # 4.5.3.72 (Jee-Limad, branche alpha)
 
 ## Accessibilité

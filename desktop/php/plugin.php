@@ -65,7 +65,7 @@ $plugins_list = plugin::listPlugin(false, true);
             if (jeedom::getThemeConfig()['theme_displayAsTable'] == 1) $inactive .= ' displayAsTable';
             $div = '<div class="pluginDisplayCard cursor '.$inactive.'" data-pluginPath="' . $plugin->getFilepath() . '" data-plugin_id="' . $plugin->getId() . '">';
             $div .= '<center>';
-            $div .= '<img src="' . $plugin->getPathImgIcon() . '" />';
+            $div .= '<img src="' . $plugin->getPathImgIcon() . '" alt="" />';
             $div .= '</center>';
             $update = $plugin->getUpdate();
             if (is_object($update)) {

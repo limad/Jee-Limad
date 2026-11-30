@@ -152,7 +152,7 @@ foreach ((plugin::listPlugin(true)) as $plugin) {
 	}
 	if ($html != '') {
 		$globalhtml .= '<a class="accordion-toggle" data-toggle="collapse" data-parent="#accordionHealth" href="#config_' . $plugin->getId() . '">';
-		$globalhtml .= '<img class="img-responsive" style="width : 20px;display:inline-block;" src="' . $plugin->getPathImgIcon() . '" /> ';
+		$globalhtml .= '<img class="img-responsive" style="width : 20px;display:inline-block;" src="' . $plugin->getPathImgIcon() . '" alt="" /> ';
 		$globalhtml .= '{{Santé}}' . ' ' . $plugin->getName() . '</a> ';
 
 		$globalhtml .= '<div class="pull-right"><i class="fas fa-cogs bt_configurationPlugin cursor" title="{{Configuration du plugin}}" data-pluginid="' . $plugin->getId() . '"></i> ' . $hasSpecificHealthIcon . $daemonInfo . $port;

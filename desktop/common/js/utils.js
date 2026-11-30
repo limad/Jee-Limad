@@ -1318,6 +1318,17 @@ jeedomUtils.initA11y = function(_root) {
   })
   jeedomUtils.linkFormLabels(_root)
   jeedomUtils.linkTableHeaders(_root)
+  jeedomUtils.hideDecorativeIcons(_root)
+}
+
+//Lot 78 : icônes de police (Font Awesome, jeedomapp…) vides et sans rôle propre = décoratives, aria-hidden.
+//Celles qui portent une infobulle, un clic ou un focus restent exposées.
+jeedomUtils.hideDecorativeIcons = function(_root) {
+  _root.querySelectorAll('i[class*="fa-"]:not([aria-hidden]), i.icon:not([aria-hidden]), i[class*="jeedomapp-"]:not([aria-hidden])').forEach(_icon => {
+    if (_icon.matches('[title], [data-title], [tooltip], [aria-label], [role], [tabindex], [onclick], .cursor, .clickable, [class*="bt_"]')) return
+    if (_icon.textContent.trim() != '') return
+    _icon.setAttribute('aria-hidden', 'true')
+  })
 }
 
 

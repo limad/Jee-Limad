@@ -196,7 +196,7 @@ sendVarToJS([
               <div class="input-group" style="margin-bottom:5px;display: inline-table;">
                 <input class="form-control roundedLeft" placeholder="{{Rechercher}}" id="in_searchByName"/>
                 <div class="input-group-btn">
-                  <button type="button" id="bt_resetSearchName" class="btn roundedRight" style="width:30px;"><i class="fas fa-times"></i></button>
+                  <button type="button" id="bt_resetSearchName" class="btn roundedRight" style="width:30px;" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i></button>
                 </div>
               </div>
               <div style="text-align: center;">{{Source}} <i class="far fa-arrow-alt-circle-right"></i> {{Cible}}</div>
