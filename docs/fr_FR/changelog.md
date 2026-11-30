@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.70 (Jee-Limad, branche alpha)
+
+## Correction
+
+- En mode jQuery, la feuille `deprecated.main.css` est de nouveau chargée, comme dans le core officiel : les dialogues, tableaux triables et menus contextuels des plugins qui utilisent encore jQuery retrouvent leur style. Rien ne change avec l'option « Sans jQuery ».
+
 # 4.5.3.69 (Jee-Limad, branche alpha)
 
 ## Amélioration

@@ -230,6 +230,8 @@ if ($htmlLang == '') $htmlLang = 'en-US';
 
 	}
 	if ($loadJquery) {
+		//Lot 74 : styles des composants jQuery des plugins (jQuery UI, bootbox, contextMenu, tablesorter), comme upstream (V4-stable)
+		include_file('desktop', 'deprecated.main', 'css');
 		include_file('3rdparty', 'jquery.fileupload/jquery.ui.widget', 'js');
 		include_file('3rdparty', 'jquery.fileupload/jquery.iframe-transport', 'js');
 		include_file('3rdparty', 'jquery.fileupload/jquery.fileupload', 'js');
