@@ -5234,3 +5234,145 @@ body[data-page="administration2"] .sidebar-tab-content .form-horizontal {
     min-width: 160px;
   }
 }
+
+/* ===== Lot 73 : barre de menu (#jeedomMenuBar), reprise de desktop.fix.css, couche base ===== */
+
+#jeedomMenuBar .navbar-header {
+  min-width: fit-content;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+#jeedomMenuBar .navbar-collapse {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Logo box */
+#jeedomMenuBar a.navbar-brand {
+  margin-left: 0;
+  overflow: visible;
+  height: 48px;
+  padding: 7px 18px 7px 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+
+#jeedomMenuBar a.navbar-brand > img {
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+  box-sizing: border-box;
+  object-fit: contain;
+}
+
+#jeedomMenuBar .nav.navbar-nav > li > a:hover,
+#jeedomMenuBar .nav.navbar-nav > li.open > a {
+  background: var(--form-bg-color);
+  color: var(--link-color);
+}
+
+#jeedomMenuBar .nav.navbar-nav > li > a .caret {
+  border-top-color: var(--txt-color);
+  margin-left: 2px;
+}
+
+/* Horloge */
+#jeedomMenuBar .navTime {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.15;
+}
+
+#jeedomMenuBar .navTime > a {
+  padding: 0;
+  height: auto;
+}
+
+#jeedomMenuBar #horloge {
+  font-size: 15px;
+  color: var(--link-color);
+  font-variant-numeric: tabular-nums;
+}
+
+#jeedomMenuBar #configName .cmdName {
+  font-size: 12px;
+  color: var(--txt-color);
+}
+
+/* Help icon */
+#jeedomMenuBar #bt_getHelpPage i {
+  font-size: 19px;
+  color: var(--txt-color);
+}
+
+/* Mise en ligne de la barre : bureau seulement (en dessous de 768 px, le menu s'ouvre en liste sous l'en-tête) */
+@media screen and (min-width: 768px) {
+  #jeedomMenuBar .container-fluid > .navbar-header,
+  #jeedomMenuBar .container-fluid > .navbar-collapse {
+    margin-right: -15px;
+    margin-left: 10px;
+    height: 48px;
+  }
+
+  #jeedomMenuBar .nav.navbar-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    margin: 0;
+    float: none;
+    height: 48px;
+  }
+
+  #jeedomMenuBar .nav.navbar-nav > li {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    position: relative;
+  }
+
+  #jeedomMenuBar .nav.navbar-nav > li > a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+    padding: 0 14px;
+    color: var(--link-color);
+    white-space: nowrap;
+    transition: background .15s, color .15s;
+    background: transparent;
+    line-height: 1;
+  }
+
+  #jeedomMenuBar .navbar-nav.navbar-right {
+    float: none;
+    margin-left: auto;
+    margin-right: 0;
+    gap: 12px;
+  }
+
+  #jeedomMenuBar .navbar-nav.navbar-right > li > a {
+    padding: 0 6px;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  #jeedomMenuBar .navbar-fixed-top { position: fixed; top: 0; right: 0; left: 0; z-index: 1030; }
+  #jeedomMenuBar .navbar-toggle { display: none; }
+}
+
+@media screen and (max-width: 767px) {
+  #jeedomMenuBar .navbar-toggle { display: block; }
+  #jeedomMenuBar .navbar-collapse.collapse:not(.in) { display: none; }
+  #jeedomMenuBar .navbar-collapse.in { display: block; height: auto; overflow-y: auto; }
+  /* en-tête pleine largeur, burger à droite (comme Jeedom 4.6) */
+  #jeedomMenuBar .navbar-header { float: none; display: flex; align-items: center; justify-content: space-between; width: 100%; min-width: 0; margin: 0; height: 48px; }
+  #jeedomMenuBar .navbar-toggle { margin: 0 6px 0 auto; }
+  #jeedomMenuBar .container-fluid > .navbar-collapse { margin: 0 -15px; max-height: calc(100vh - 48px); }
+  #jeedomMenuBar .nav.navbar-nav { display: block; height: auto; margin: 0; }
+  #jeedomMenuBar .nav.navbar-nav > li { display: block; height: auto; margin-left: 0; }
+  #jeedomMenuBar .nav.navbar-nav.navbar-right { display: none; } /* horloge, résumé, aide : barre bureau seulement, comme Jeedom 4.6 */
+  #jeedomMenuBar .nav.navbar-nav > li > a { display: block; height: auto; padding: 12px 15px; line-height: 20px; color: var(--link-color); }
+}

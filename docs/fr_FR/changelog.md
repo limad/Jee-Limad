@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.69 (Jee-Limad, branche alpha)
+
+## Amélioration
+
+- Feuilles de style : les règles de la barre de menu passent de `desktop.fix.css` (hors couche) dans `desktop.main.css` (couche base), à côté des autres règles du menu. Ne restent hors couche que les deux réglages du menu mobile qui doivent l'emporter et l'aspect coché des cases et boutons radio. Aucun changement à l'écran (vérifié sur les 7 thèmes, au survol et menu mobile ouvert).
+
 # 4.5.3.68 (Jee-Limad, branche alpha)
 
 ## Amélioration
