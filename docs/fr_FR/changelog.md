@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.77 (Jee-Limad, branche alpha)
+
+## Correction
+
+- Thèmes coreX et core2019 sombre : rétablissement de règles perdues le 17/06/2026. Le fond semi-transparent de la date des commandes revient sur les widgets. Le texte des notifications info et avertissement est de nouveau sombre en coreX clair, sombre et bleu. Le coin des barres de défilement de l'éditeur est de nouveau transparent.
+
 # 4.5.3.76 (Jee-Limad, branche alpha)
 
 ## Correction
