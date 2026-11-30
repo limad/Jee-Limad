@@ -2258,7 +2258,8 @@ document.getElementById('scenariotab').addEventListener('click', function(event)
     jeeP.updateElseToggle()
     jeeDialog.modal(document.getElementById('md_addElement'))._jeeDialog.hide()
     setTimeout(() => {
-      if (!isInWindow(newEL)) newEL.scrollIntoView({ behavior: "smooth", block: "end", inline: "nearest" })
+      //Lot 71 : défilement instantané si l'utilisateur a demandé moins d'animations
+      if (!isInWindow(newEL)) newEL.scrollIntoView({ behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "end", inline: "nearest" })
     }, 250)
     jeedomUtils.initTooltips()
     jeedom.scenario.setAutoComplete()

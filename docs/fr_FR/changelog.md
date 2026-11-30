@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.68 (Jee-Limad, branche alpha)
+
+## Amélioration
+
+- Moins d'animations : quand le système demande de réduire les animations, les deux défilements fluides encore commandés par le code (retour en haut de la page Design, nouvel élément ajouté à un scénario) deviennent instantanés, comme le reste de l'interface (transitions et animations déjà coupées par le core). Aucun changement sinon.
+
 # 4.5.3.67 (Jee-Limad, branche alpha)
 
 ## Amélioration

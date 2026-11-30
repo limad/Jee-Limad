@@ -250,7 +250,8 @@ if (!jeeFrontEnd.plan) {
               jeeP.initEditOption(jeeFrontEnd.planEditOption.state)
               jeedomUtils.initReportMode()
               jeedomUtils.initTooltips()
-              window.scrollTo({ top: 0, behavior: "smooth" })
+              //Lot 71 : défilement instantané si l'utilisateur a demandé moins d'animations
+              window.scrollTo({ top: 0, behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })
               jeeFrontEnd.plan.setGraphResizes()
               jeeFrontEnd.modifyWithoutSave = false
             }
