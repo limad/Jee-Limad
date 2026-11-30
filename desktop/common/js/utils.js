@@ -1276,9 +1276,33 @@ jeedomUtils.linkFormLabels = function(_root) {
     var labels = Array.from(_group.querySelectorAll('label.control-label')).filter(own)
     if (labels.length != 1 || labels[0].hasAttribute('for') || labels[0].textContent.trim() == '') return
     var fields = Array.from(_group.querySelectorAll(jeedomUtils.A11Y_FIELDS)).filter(own)
-    if (fields.length != 1 || jeedomUtils.a11yHasName(fields[0])) return
-    if (!labels[0].id) labels[0].id = 'jeeA11yLabel' + (++jeedomUtils.a11yLabelCount)
-    fields[0].setAttribute('aria-labelledby', labels[0].id)
+    if (fields.length == 0) return
+    var labelId = () => labels[0].id || (labels[0].id = 'jeeA11yLabel' + (++jeedomUtils.a11yLabelCount))
+    if (fields.length == 1) {
+      if (!jeedomUtils.a11yHasName(fields[0])) fields[0].setAttribute('aria-labelledby', labelId())
+      return
+    }
+    //Lot 82 : plusieurs champs, chacun précédé d'un intitulé de colonne (div.control-label : Desktop, Mobile…)
+    fields.forEach(_field => {
+      if (jeedomUtils.a11yHasName(_field)) return
+      var col = _field.closest('[class*="col-"]')
+      if (!col || !own(col) || col.matches('label')) return
+      var sub = col.previousElementSibling
+      if (!sub || sub.matches('label') || !sub.classList.contains('control-label') || sub.textContent.trim() == '') return
+      if (!sub.id) sub.id = 'jeeA11yLabel' + (++jeedomUtils.a11yLabelCount)
+      _field.setAttribute('aria-labelledby', labelId() + ' ' + sub.id)
+    })
+  })
+}
+
+//Lot 82 : case à cocher ou bouton radio suivi de son texte, hors <label> : aria-label = ce texte.
+jeedomUtils.nameCheckboxesByText = function(_root) {
+  _root.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(_box => {
+    if (jeedomUtils.a11yHasName(_box)) return
+    var next = _box.nextSibling
+    if (!next || next.nodeType != Node.TEXT_NODE) return
+    var name = next.textContent.replace(/\s+/g, ' ').trim()
+    if (name != '') _box.setAttribute('aria-label', name)
   })
 }
 
@@ -1319,6 +1343,7 @@ jeedomUtils.initA11y = function(_root) {
   jeedomUtils.linkFormLabels(_root)
   jeedomUtils.linkTableHeaders(_root)
   jeedomUtils.nameWidgetFields(_root)
+  jeedomUtils.nameCheckboxesByText(_root)
   jeedomUtils.hideDecorativeIcons(_root)
 }
 

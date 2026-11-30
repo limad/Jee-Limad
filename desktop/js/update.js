@@ -260,7 +260,7 @@ if (!jeeFrontEnd.update) {
       tr += '<td>'
       if (_update.type != 'core') {
         tr += '<label title="{{Ne pas mettre à jour ce plugin}}" for="' + _update.name + '">'
-        tr += '<i class="fas fa-lock cursor"></i> <input id="' + _update.name + '" type="checkbox" class="updateAttr checkContext warning" data-l1key="configuration" data-l2key="doNotUpdate">'
+        tr += '<i class="fas fa-lock cursor"></i> <input id="' + _update.name + '" type="checkbox" class="updateAttr checkContext warning" data-l1key="configuration" data-l2key="doNotUpdate" aria-label="{{Ne pas mettre à jour}}">'
         tr += '</label>'
       }
       tr += '</td>'

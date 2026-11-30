@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.75 (Jee-Limad, branche alpha)
+
+## Accessibilité
+
+- Pages Profils, Utilisateurs, Tâches planifiées, Centre de mises à jour et Affichage : les derniers champs sans nom sont annoncés par les lecteurs d'écran. Santé et Remplacer : état déplié des panneaux corrigé pour les lecteurs d'écran. Rien ne change à l'écran.
+
 # 4.5.3.74 (Jee-Limad, branche alpha)
 
 ## Accessibilité

@@ -95,8 +95,8 @@ if (!jeeFrontEnd.cron) {
       tr += init(_cron.pid)
       tr += '</td>'
       tr += '<td class="center">'
-      tr += '<input type="checkbox" class="cronAttr" data-l1key="deamon" ' + disabled + ' /></span> '
-      tr += '<input class="cronAttr input-xs" data-l1key="deamonSleepTime" style="width : 50px;" />'
+      tr += '<input type="checkbox" class="cronAttr" data-l1key="deamon" aria-label="{{Démon}}" ' + disabled + ' /></span> '
+      tr += '<input class="cronAttr input-xs" data-l1key="deamonSleepTime" aria-label="{{Pause du démon (s)}}" style="width : 50px;" />'
       tr += '</td>'
       tr += '<td class="center">'
       if (init(_cron.deamon) == 0) {

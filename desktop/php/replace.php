@@ -37,7 +37,7 @@ sendVarToJS([
               <a class="accordion-toggle" data-toggle="collapse" data-parent="" aria-expanded="true" href="#panelFilter"><i class="fas fa-filter"></i> {{Filtres}}</a>
             </h3>
           </div>
-          <div id="panelFilter" class="panel-collapse collapse in" aria-expanded="true" style="">
+          <div id="panelFilter" class="panel-collapse collapse in" style="">
             <div class="panel-body">
 
               <div class="col-lg-1"></div>
@@ -102,7 +102,7 @@ sendVarToJS([
               <a class="accordion-toggle" data-toggle="collapse" data-parent="" aria-expanded="true" href="#panelOption"><i class="fas fa-cogs"></i> {{Options}}</a>
             </h3>
           </div>
-          <div id="panelOption" class="panel-collapse collapse in" aria-expanded="true" style="">
+          <div id="panelOption" class="panel-collapse collapse in" style="">
             <div class="panel-body">
 
               <div class="form-group col-lg-12">
@@ -190,7 +190,7 @@ sendVarToJS([
               <a class="accordion-toggle" data-toggle="collapse" data-parent="" aria-expanded="true" href="#panelReplace"><i class="fas fa-random"></i> {{Remplacements}}</a>
             </h3>
           </div>
-          <div id="panelReplace" class="panel-collapse collapse in" aria-expanded="true" style="">
+          <div id="panelReplace" class="panel-collapse collapse in" style="">
             <div class="panel-body">
 
               <div class="input-group" style="margin-bottom:5px;display: inline-table;">

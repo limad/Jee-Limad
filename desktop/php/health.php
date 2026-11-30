@@ -196,7 +196,7 @@ foreach ((plugin::listPlugin(true)) as $plugin) {
 				<i id="bt_benchmarkJeedom" class="fas fa-tachometer-alt pull-right cursor" title="{{Benchmark Jeedom}}"></i>
 			</h3>
 		</div>
-		<div id="health_jeedom" class="panel-collapse collapse in" aria-expanded="true">
+		<div id="health_jeedom" class="panel-collapse collapse in">
 			<div class="panel-body">
 				<table id="jeedomTable" class="table table-condensed">
 					<tbody>
@@ -257,7 +257,7 @@ foreach ((plugin::listPlugin(true)) as $plugin) {
 				</a>
 			</h3>
 		</div>
-		<div id="health_phpextension" class="panel-collapse collapse" aria-expanded="true">
+		<div id="health_phpextension" class="panel-collapse collapse">
 			<div class="panel-body">
 				<table id="jeedomTable" class="table table-condensed">
 					<tbody>

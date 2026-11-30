@@ -94,12 +94,12 @@ if (!jeeFrontEnd.user) {
             userTR += '</td>'
             userTR += '<td>'
             if(disable != 'disabled'){
-              userTR += '<select class="userAttr form-control input-sm" data-l1key="options" data-l2key="api::mode">'
+              userTR += '<select class="userAttr form-control input-sm" data-l1key="options" data-l2key="api::mode" aria-label="{{Accès API}}">'
               userTR += '<option value="enable">{{Activé}}</option>'
               userTR += '<option value="disable">{{Désactivé}}</option>'
               userTR += '</select>'
             }
-            userTR += '<input class="userAttr form-control input-sm" data-l1key="hash" disabled  style="margin-top:4px;"/>'
+            userTR += '<input class="userAttr form-control input-sm" data-l1key="hash" aria-label="{{Clé API}}" disabled  style="margin-top:4px;"/>'
             userTR += '</td>'
             userTR += '<td>'
             if (isset(data[i].options) && isset(data[i].options.twoFactorAuthentification) && data[i].options.twoFactorAuthentification == 1 && isset(data[i].options.twoFactorAuthentificationSecret) && data[i].options.twoFactorAuthentificationSecret != '') {
