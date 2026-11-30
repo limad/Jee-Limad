@@ -1318,7 +1318,20 @@ jeedomUtils.initA11y = function(_root) {
   })
   jeedomUtils.linkFormLabels(_root)
   jeedomUtils.linkTableHeaders(_root)
+  jeedomUtils.nameWidgetFields(_root)
   jeedomUtils.hideDecorativeIcons(_root)
+}
+
+//Lot 81 : dans un widget de commande (.cmd[data-cmd_id]), un champ ou un curseur (role="slider") sans nom
+//reçoit le nom affiché de la commande (.cmdName, même masqué par l'option « afficher le nom »).
+jeedomUtils.nameWidgetFields = function(_root) {
+  _root.querySelectorAll('.cmd[data-cmd_id] :is(' + jeedomUtils.A11Y_FIELDS + ', [role="slider"])').forEach(_field => {
+    if (jeedomUtils.a11yHasName(_field)) return
+    var widget = _field.closest('.cmd[data-cmd_id]')
+    var title = widget.querySelector('.cmdName')
+    var name = title ? title.textContent.replace(/\s+/g, ' ').trim() : ''
+    if (name != '') _field.setAttribute('aria-label', name)
+  })
 }
 
 //Lot 78 : icônes de police (Font Awesome, jeedomapp…) vides et sans rôle propre = décoratives, aria-hidden.

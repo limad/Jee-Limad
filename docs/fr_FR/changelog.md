@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.74 (Jee-Limad, branche alpha)
+
+## Accessibilité
+
+- Dashboard : les curseurs, listes et champs des widgets sont annoncés avec le nom de leur commande par les lecteurs d'écran. Rien ne change à l'écran.
+
 # 4.5.3.73 (Jee-Limad, branche alpha)
 
 ## Accessibilité
