@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.72 (Jee-Limad, branche alpha)
+
+## Accessibilité
+
+- Les champs des formulaires et des tableaux (configuration, tâches planifiées, utilisateurs, commandes des plugins) sont annoncés avec leur libellé ou le titre de leur colonne par les lecteurs d'écran. Rien ne change à l'écran.
+
 # 4.5.3.71 (Jee-Limad, branche alpha)
 
 ## Accessibilité

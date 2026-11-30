@@ -345,6 +345,7 @@ document.addEventListener('DOMContentLoaded', function() {
         requestAnimationFrame(function() {
           tabsKeyboardPending = false
           jeedomUtils.initTabsKeyboard()
+          jeedomUtils.initA11y()
         })
         return
       }
@@ -1258,12 +1259,65 @@ jeedomUtils.initTooltips = function(_el) {
     }
   })
 
-  //Lot 76 : éléments déjà en data-title (balisage ou passage précédent)
-  ;(isset(_el) ? _el : document).querySelectorAll('[data-title]').forEach(_tip => {
+  tippy(items, jeedomUtils.TOOLTIPSOPTIONS)
+  jeedomUtils.initA11y(_el)
+}
+
+//Lot 77 : dans un .form-group Bootstrap, le libellé .control-label n'est pas relié à son champ (pas de for).
+//Si le groupe a un seul libellé et un seul champ sans nom, le champ reçoit aria-labelledby vers le libellé.
+jeedomUtils.A11Y_FIELDS = 'input:not([type="hidden"]):not([type="button"]):not([type="submit"]):not([type="reset"]), select, textarea'
+jeedomUtils.a11yLabelCount = 0
+jeedomUtils.a11yHasName = function(_field) {
+  return _field.hasAttribute('aria-labelledby') || _field.hasAttribute('aria-label') || (_field.labels && _field.labels.length > 0)
+}
+jeedomUtils.linkFormLabels = function(_root) {
+  _root.querySelectorAll('.form-group').forEach(_group => {
+    var own = _node => _node.closest('.form-group') === _group
+    var labels = Array.from(_group.querySelectorAll('label.control-label')).filter(own)
+    if (labels.length != 1 || labels[0].hasAttribute('for') || labels[0].textContent.trim() == '') return
+    var fields = Array.from(_group.querySelectorAll(jeedomUtils.A11Y_FIELDS)).filter(own)
+    if (fields.length != 1 || jeedomUtils.a11yHasName(fields[0])) return
+    if (!labels[0].id) labels[0].id = 'jeeA11yLabel' + (++jeedomUtils.a11yLabelCount)
+    fields[0].setAttribute('aria-labelledby', labels[0].id)
+  })
+}
+
+//Lot 77 : champ seul dans une cellule de tableau, sans nom : aria-label = texte de l'en-tête de sa colonne (thead).
+jeedomUtils.linkTableHeaders = function(_root) {
+  _root.querySelectorAll('table').forEach(_table => {
+    var head = _table.tHead
+    if (!head || head.rows.length == 0) return
+    var cols = []
+    Array.from(head.rows[head.rows.length - 1].cells).forEach(_th => {
+      for (var i = 0; i < _th.colSpan; i++) cols.push(_th)
+    })
+    Array.from(_table.tBodies).forEach(_body => {
+      Array.from(_body.rows).forEach(_row => {
+        var pos = 0
+        Array.from(_row.cells).forEach(_td => {
+          var th = cols[pos]
+          pos += _td.colSpan
+          if (!th) return
+          var fields = Array.from(_td.querySelectorAll(jeedomUtils.A11Y_FIELDS)).filter(_f => _f.closest('td, th') === _td)
+          if (fields.length != 1 || jeedomUtils.a11yHasName(fields[0])) return
+          var name = th.textContent.replace(/\s+/g, ' ').trim()
+          if (name != '') fields[0].setAttribute('aria-label', name)
+        })
+      })
+    })
+  })
+}
+
+//Lots 76-77 : noms accessibles posés après coup ; appelée par initTooltips et pour le contenu ajouté ensuite.
+jeedomUtils.initA11y = function(_root) {
+  if (!isset(_root)) _root = document
+  if (isElement_jQuery(_root)) _root = _root[0] //Deprecated, keep for plugins
+  if (!_root || typeof _root.querySelectorAll != 'function') return
+  _root.querySelectorAll('[data-title]').forEach(_tip => {
     jeedomUtils.setNameFromTooltip(_tip, _tip.getAttribute('data-title'))
   })
-
-  tippy(items, jeedomUtils.TOOLTIPSOPTIONS)
+  jeedomUtils.linkFormLabels(_root)
+  jeedomUtils.linkTableHeaders(_root)
 }
 
 
