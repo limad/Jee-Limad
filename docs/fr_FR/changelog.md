@@ -1,5 +1,13 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.83 (Jee-Limad, branche alpha)
+
+## Accessibilité
+
+- Scénarios, interactions, widgets : le message « Vous n'avez encore aucun… » prend la couleur de texte du thème au lieu d'un gris fixe (contraste 3,7 à 3,9 → 4,5 et plus).
+- Thème core2019_Light : titres de section de la Configuration et titres de panneau un peu plus foncés (4,28 → 4,9).
+- Dashboard X : l'indicateur de connexion temps réel est exposé comme image nommée (son nom n'était pas autorisé sur un élément sans rôle).
+
 # 4.5.3.82 (Jee-Limad, branche alpha)
 
 ## Accessibilité

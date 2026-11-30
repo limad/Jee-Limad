@@ -82,7 +82,7 @@ function jeedom_displayWidgetGroup($_type, $_widgets) {
     <legend><i class="fas fa-image"></i> {{Mes widgets}} <sub class="itemsNumber"></sub></legend>
     <?php
     if (count($widgets['info']) == 0 && count($widgets['action']) == 0) {
-      echo "<br/><br/><br/><div class='center'><span style='color:#767676;font-size:1.2em;font-weight: bold;'>Vous n'avez encore aucun widget. Cliquez sur ajouter pour commencer.</span></div>";
+      echo "<br/><br/><br/><div class='center'><span style='color:var(--txt-color);font-size:1.2em;font-weight: bold;'>Vous n'avez encore aucun widget. Cliquez sur ajouter pour commencer.</span></div>";
     } else {
       $div = '<div class="input-group" style="margin-bottom:5px;">';
       $div .= '<input class="form-control roundedLeft" placeholder="{{Rechercher | nom | :not(nom)}}" id="in_searchWidgets"/>';

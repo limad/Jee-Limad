@@ -177,7 +177,7 @@ $i18n = $isEn ? [
       <span class="dash-title">Dashx</span>
       <div class="dash-header-actions">
         <div class="toolbar-group">
-          <span class="sse-status" title="SSE"></span>
+          <span class="sse-status" role="img" title="SSE"></span>
           <button class="btn-icon" id="btn-export" type="button" title="Exporter le layout">Export</button>
           <label class="btn-icon btn-import-label" title="Importer un layout">
             Import
