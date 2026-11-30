@@ -357,6 +357,13 @@ if (jeephp2js.editorType != '') {
 
 jeeP._elfInstance = $('#elfinder').elfinder(options).elfinder('instance')
 jeeP._elfInstance.options.windowCloseConfirm = []
+//Lot 86 : zone des fichiers (défilante) atteignable au clavier, avec un nom
+jeeP._elfInstance.bind('open', function() {
+  document.querySelectorAll('#elfinder .elfinder-cwd-wrapper:not([tabindex])').forEach(_wrap => {
+    _wrap.setAttribute('tabindex', '0')
+    _wrap.setAttribute('aria-label', '{{Fichiers}}')
+  })
+})
 
 document.getElementById('elfinder').style.height = (window.innerHeight - document.getElementById('jeedomMenuBar').offsetHeight) + 'px'
 document.querySelectorAll('.ui-state-default.elfinder-navbar.ui-resizable').forEach(el => { el.style.height = '100%'})

@@ -1,5 +1,12 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.80 (Jee-Limad, branche alpha)
+
+## Accessibilité
+
+- Logs : la liste des fichiers de log (zone défilante) peut recevoir le focus au clavier pour être parcourue avec les flèches, et porte le nom « Liste des logs ».
+- Éditeur de fichiers : la zone des fichiers d'elFinder peut recevoir le focus au clavier et porte le nom « Fichiers ».
+
 # 4.5.3.79 (Jee-Limad, branche alpha)
 
 ## Correction

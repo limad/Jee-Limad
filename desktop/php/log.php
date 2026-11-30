@@ -40,7 +40,7 @@ natcasesort($list_logfile);
 		</div>
 	</div>
 	<br /><br />
-	<div class="col-lg-2 col-md-3 col-sm-12 col-xs-12" id="div_displayLogList">
+	<div class="col-lg-2 col-md-3 col-sm-12 col-xs-12" id="div_displayLogList" tabindex="0" role="region" aria-label="{{Liste des logs}}">
 		<ul id="ul_object" class="nav nav-list bs-sidenav">
 			<?php
 			$html = '';
