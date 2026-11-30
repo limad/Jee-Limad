@@ -171,9 +171,9 @@ function jeedom_displayObjectGroup($object = -1) {
 					<div class="input-group" style="margin-bottom:5px;display: inline-table;">
 						<input class="form-control roundedLeft" placeholder="{{Rechercher | nom | id | :not(nom)}}" id="in_search" />
 						<div class="input-group-btn">
-							<button type="button" id="bt_resetdisplaySearch" class="btn" style="width:30px"><i class="fas fa-times"></i>
-							</button><button type="button" class="btn" id="bt_openAll"><i class="fas fa-folder-open"></i>
-							</button><button type="button" class="btn roundedRight" id="bt_closeAll"><i class="fas fa-folder"></i></button>
+							<button type="button" id="bt_resetdisplaySearch" class="btn" style="width:30px" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i>
+							</button><button type="button" class="btn" id="bt_openAll" aria-label="{{Tout déplier}}"><i class="fas fa-folder-open"></i>
+							</button><button type="button" class="btn roundedRight" id="bt_closeAll" aria-label="{{Tout replier}}"><i class="fas fa-folder"></i></button>
 						</div>
 					</div>
 				</div>

@@ -42,8 +42,8 @@ $synthToActions = array(
 		<div class="input-group" style="margin-bottom:5px;">
 			<input class="form-control roundedLeft" placeholder="{{Rechercher | nom | :not(nom)}}" id="in_searchObject" />
 			<div class="input-group-btn">
-				<button type="button" id="bt_resetObjectSearch" class="btn" style="width:30px"><i class="fas fa-times"></i>
-				</button><button type="button" class="btn roundedRight" id="bt_displayAsTable" data-card=".objectDisplayCard" data-container=".objectListContainer" data-state="0"><i class="fas fa-grip-lines"></i></button>
+				<button type="button" id="bt_resetObjectSearch" class="btn" style="width:30px" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i>
+				</button><button type="button" class="btn roundedRight" id="bt_displayAsTable" data-card=".objectDisplayCard" data-container=".objectListContainer" data-state="0" aria-label="{{Affichage en liste}}"><i class="fas fa-grip-lines"></i></button>
 			</div>
 		</div>
 		<div id="objectPanel" class="panel">
@@ -432,9 +432,9 @@ $synthToActions = array(
 				<div class="input-group" style="margin-bottom:5px;">
 					<input class="form-control roundedLeft" placeholder="{{Rechercher un équipement de cet objet}}" id="in_searchCmds" />
 					<div class="input-group-btn">
-						<button type="button" id="bt_resetCmdSearch" class="btn" style="width:30px"><i class="fas fa-times"></i>
-						</button><button type="button" class="btn" id="bt_openAll"><i class="fas fa-folder-open"></i>
-						</button><button type="button" class="btn roundedRight" id="bt_closeAll"><i class="fas fa-folder"></i></button>
+						<button type="button" id="bt_resetCmdSearch" class="btn" style="width:30px" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i>
+						</button><button type="button" class="btn" id="bt_openAll" aria-label="{{Tout déplier}}"><i class="fas fa-folder-open"></i>
+						</button><button type="button" class="btn roundedRight" id="bt_closeAll" aria-label="{{Tout replier}}"><i class="fas fa-folder"></i></button>
 					</div>
 				</div>
 				<div id="eqLogicsCmds"></div>

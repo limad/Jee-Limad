@@ -32,7 +32,7 @@ sendVarToJs('jeephp2js.md_scenarioLog_scId', init('scenario_id'));
       <span class="label-sm">{{Log brut}}</span>
       <input type="checkbox" id="brutlogcheck" />
       <input class="input-sm roundedLeft" id="in_scenarioLogSearch" style="width : 200px;margin-left:5px;" placeholder="{{Rechercher}}" />
-      <a id="bt_resetScenarioLogSearch" class="btn btn-sm"><i class="fas fa-times"></i>
+      <a id="bt_resetScenarioLogSearch" class="btn btn-sm" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i>
       </a><a class="btn btn-warning btn-sm" data-state="1" id="bt_scenarioLogStopStart"><i class="fas fa-pause"></i> {{Pause}}
       </a><a class="btn btn-success btn-sm" id="bt_scenarioLogDownload"><i class="fas fa-cloud-download-alt"></i> {{Télécharger}}
       </a><a class="btn btn-warning btn-sm roundedRight" id="bt_scenarioLogEmpty"><i class="fas fa-trash"></i> {{Vider}}</a>

@@ -1193,9 +1193,26 @@ jeedomUtils.sanitizeHTML = function(_html) {
   return doc.body.innerHTML
 }
 
+//Lot 76 : les infobulles (title / tooltip déplacés en data-title) servent de nom accessible aux éléments
+//interactifs qui n'en ont pas (bouton à icône seule, champ sans libellé). Texte brut, HTML retiré.
+jeedomUtils.A11Y_NAMEABLE = 'button, a[href], [role="button"], [role="link"], [role="tab"], [role="menuitem"], [role="checkbox"], [role="switch"], input:not([type="hidden"]), select, textarea'
+jeedomUtils.setNameFromTooltip = function(_el, _text) {
+  if (!_el || !_text || typeof _el.matches != 'function' || !_el.matches(jeedomUtils.A11Y_NAMEABLE)) return
+  if (_el.hasAttribute('aria-label') || _el.hasAttribute('aria-labelledby')) return
+  if (_el.matches('input, select, textarea')) {
+    if (_el.labels && _el.labels.length > 0) return
+    if (_el.matches('input[type="button"], input[type="submit"], input[type="reset"]') && _el.value != '') return
+  } else if (_el.textContent.trim() != '' || _el.querySelector('img[alt]:not([alt=""]), svg title')) {
+    return
+  }
+  var name = new DOMParser().parseFromString(String(_text), 'text/html').body.textContent.replace(/\s+/g, ' ').trim()
+  if (name != '') _el.setAttribute('aria-label', name)
+}
+
 jeedomUtils.TOOLTIPSOPTIONS = {
   onTrigger: (instance, event) => {
     if (instance.reference.getAttribute('title') != null) {
+      jeedomUtils.setNameFromTooltip(instance.reference, instance.reference.getAttribute('title'))
       instance.reference.setAttribute('data-title', instance.reference.getAttribute('title'))
       instance.reference.removeAttribute('title')
     }
@@ -1230,13 +1247,20 @@ jeedomUtils.initTooltips = function(_el) {
 
   items.forEach(_tip => {
     if (_tip.getAttribute('title') != null) {
+      jeedomUtils.setNameFromTooltip(_tip, _tip.getAttribute('title'))
       _tip.setAttribute('data-title', _tip.getAttribute('title'))
       _tip.removeAttribute('title')
     }
     if (_tip.getAttribute('tooltip') != null) {
+      jeedomUtils.setNameFromTooltip(_tip, _tip.getAttribute('tooltip'))
       _tip.setAttribute('data-title', _tip.getAttribute('tooltip'))
       _tip.removeAttribute('tooltip')
     }
+  })
+
+  //Lot 76 : éléments déjà en data-title (balisage ou passage précédent)
+  ;(isset(_el) ? _el : document).querySelectorAll('[data-title]').forEach(_tip => {
+    jeedomUtils.setNameFromTooltip(_tip, _tip.getAttribute('data-title'))
   })
 
   tippy(items, jeedomUtils.TOOLTIPSOPTIONS)

@@ -39,7 +39,7 @@ if(init('log','event') == 'event'){
       <span class="label-sm">{{Log brut}}</span>
       <input type="checkbox" id="brutlogcheck" />
       <input class="input-sm roundedLeft" id="in_eventLogSearch" style="width : 200px;margin-left:5px;" placeholder="{{Rechercher}}" />
-      </a><a id="bt_resetLogSearch" class="btn btn-sm"><i class="fas fa-times"></i>
+      </a><a id="bt_resetLogSearch" class="btn btn-sm" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i>
       <a class="btn btn-warning btn-sm" data-state="1" id="bt_eventLogStopStart"><i class="fas fa-pause"></i> {{Pause}}
       </a><a class="btn btn-success btn-sm" id="bt_logdisplaydownloadLog"><i class="fas fa-cloud-download-alt"></i> {{Télécharger}}
       </a><a class="btn btn-warning btn-sm" id="bt_logdisplayclearLog"><i class="fas fa-times"></i> {{Vider}}

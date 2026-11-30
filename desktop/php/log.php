@@ -22,7 +22,7 @@ natcasesort($list_logfile);
 					<span class="label-sm"> {{Log brut}}</span>
 					<input type="checkbox" id="brutlogcheck" />
 					<input class="input-sm roundedLeft" id="in_searchGlobalLog" style="width : 200px;max-width: 20%;margin-left:5px;" placeholder="{{Rechercher}}" />
-					<button type="button" id="bt_resetGlobalLogSearch" class="btn btn-sm"><i class="fas fa-times"></i></button>
+					<button type="button" id="bt_resetGlobalLogSearch" class="btn btn-sm" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i></button>
 					<button type="button" class="btn btn-warning btn-sm" data-state="1" id="bt_globalLogStopStart"><i class="fas fa-pause"></i><span class="hidden-768"> {{Pause}}</span>
 					</button><button type="button" class="btn btn-success btn-sm" id="bt_downloadLog"><i class="fas fa-cloud-download-alt"></i><span class="hidden-768"> {{Télécharger}}</span>
 					</button><button type="button" class="btn btn-warning btn-sm" id="bt_clearLog"><i class="fas fa-times"></i><span class="hidden-768"> {{Vider}}</span>
@@ -35,7 +35,7 @@ natcasesort($list_logfile);
 		<div class="input-group pull-left col-lg-2 col-md-3 col-sm-12 col-xs-12" style="top: 7px;">
 			<span class="input-group-btn pull-left">
 				<input id="in_searchLogFilter" class="form-control input-sm roundedLeft" placeholder="Rechercher | nom | :not(nom)" style="width:250px;">
-				<button type="button" id="bt_resetLogFilterSearch" class="btn btn-sm roundedRight"><i class="fas fa-times"></i></button>
+				<button type="button" id="bt_resetLogFilterSearch" class="btn btn-sm roundedRight" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i></button>
 			</span>
 		</div>
 	</div>

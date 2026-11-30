@@ -77,10 +77,10 @@ $columns = config::byKey('dahsboard::column::size');
 		<div class="input-group-btn">
 			<?php
 			if (init('btover', 0) == 0) { ?>
-				<button type="button" id="bt_overview" class="btn" data-state="0"><i class="icon jeedomapp-fleche-bas-line"></i></button>
+				<button type="button" id="bt_overview" class="btn" data-state="0" aria-label="{{Aperçu des objets}}"><i class="icon jeedomapp-fleche-bas-line"></i></button>
 			<?php } else { ?>
 				<button type="button" id="bt_backOverview" class="btn roundedLeft" title="{{Retour à la Synthèse}}" onclick="jeedomUtils.loadPage('index.php?v=d&p=overview')"><i class="fas fa-arrow-circle-left"></i>
-				</button><button type="button" id="bt_overview" class="btn clickable" data-state="0"><i class="icon jeedomapp-fleche-bas-line"></i></button>
+				</button><button type="button" id="bt_overview" class="btn clickable" data-state="0" aria-label="{{Aperçu des objets}}"><i class="icon jeedomapp-fleche-bas-line"></i></button>
 			<?php } ?>
 		</div>
 		<input class="form-control" id="in_searchDashboard" placeholder="{{Rechercher | nom | :not(nom)}}" autocomplete="off">
@@ -157,9 +157,9 @@ $columns = config::byKey('dahsboard::column::size');
 		$div .= '<div data-object_id="' . $objectId . '" data-father_id="' . $object->getFather_id() . '" class="' . $divClass . '">';
 		$div .= '<legend style="margin-bottom: '.config::byKey('widget::margin').'px"><span class="objectDashLegend fullCorner">';
 		if (init('childs', 1) == 0) {
-			$div .= '<a href="index.php?v=d&p=dashboard&object_id=' . $objectId . '&childs=0&btover=1"><i class="icon jeedomapp-fleche-haut-line"></i></a>';
+			$div .= '<a href="index.php?v=d&p=dashboard&object_id=' . $objectId . '&childs=0&btover=1" aria-label="{{Afficher seulement cet objet}}"><i class="icon jeedomapp-fleche-haut-line"></i></a>';
 		} else {
-			$div .= '<a href="index.php?v=d&p=dashboard&object_id=' . $objectId . '&childs=0"><i class="icon jeedomapp-fleche-haut-line"></i></a>';
+			$div .= '<a href="index.php?v=d&p=dashboard&object_id=' . $objectId . '&childs=0" aria-label="{{Afficher seulement cet objet}}"><i class="icon jeedomapp-fleche-haut-line"></i></a>';
 		}
 		$div .= '<a href="index.php?v=d&p=object&id=' . $objectId . '">' . $object->getDisplay('icon') . ' ' . ucfirst($object->getConfiguration('display_name',$object->getName())) . '</a>';
 		if (isset($summaryCache[$objectId])) {

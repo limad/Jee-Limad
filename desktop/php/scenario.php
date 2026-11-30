@@ -128,10 +128,10 @@ sendVarToJS([
 			$div = '<div class="input-group" style="margin-bottom:5px;">';
 			$div .= '<input class="form-control roundedLeft" placeholder="{{Rechercher | nom | :not(nom)}}" id="in_searchScenario"/>';
 			$div .= '<div class="input-group-btn">';
-			$div .= '<button type="button" id="bt_resetScenarioSearch" class="btn" style="width:30px"><i class="fas fa-times"></i></button>';
-			$div .= '<button type="button" class="btn" id="bt_openAll"><i class="fas fa-folder-open"></i></button>';
-			$div .= '<button type="button" class="btn" id="bt_closeAll"><i class="fas fa-folder"></i></button>';
-			$div .= '<button type="button" class="btn roundedRight" id="bt_displayAsTable" data-card=".scenarioDisplayCard" data-container=".scenarioListContainer" data-state="0"><i class="fas fa-grip-lines"></i></button>';
+			$div .= '<button type="button" id="bt_resetScenarioSearch" class="btn" style="width:30px" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i></button>';
+			$div .= '<button type="button" class="btn" id="bt_openAll" aria-label="{{Tout déplier}}"><i class="fas fa-folder-open"></i></button>';
+			$div .= '<button type="button" class="btn" id="bt_closeAll" aria-label="{{Tout replier}}"><i class="fas fa-folder"></i></button>';
+			$div .= '<button type="button" class="btn roundedRight" id="bt_displayAsTable" data-card=".scenarioDisplayCard" data-container=".scenarioListContainer" data-state="0" aria-label="{{Affichage en liste}}"><i class="fas fa-grip-lines"></i></button>';
 			$div .= '</div>';
 			$div .= '</div>';
 

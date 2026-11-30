@@ -45,7 +45,7 @@ sendVarToJs('jeephp2js.removeHistory', $remove_history);
 				<div class="input-group" style="margin-bottom:5px;">
 					<input class="form-control roundedLeft" placeholder="{{Rechercher | nom | :not(nom)}}" id="in_search" />
 					<div class="input-group-btn">
-						<button type="button" id="bt_resetSearch" class="btn roundedRight" style="width:30px"><i class="fas fa-times"></i> </button>
+						<button type="button" id="bt_resetSearch" class="btn roundedRight" style="width:30px" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i> </button>
 					</div>
 				</div>
 				<div class="batteryListContainer">

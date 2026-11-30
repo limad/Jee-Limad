@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.71 (Jee-Limad, branche alpha)
+
+## Accessibilité
+
+- Les boutons qui n'affichent qu'une icône ont un nom pour les lecteurs d'écran : le texte de leur infobulle, ou un libellé ajouté quand ils n'en ont pas (vider la recherche, tout déplier, tout replier, affichage en liste, aperçu des objets…). Rien ne change à l'écran.
+
 # 4.5.3.70 (Jee-Limad, branche alpha)
 
 ## Correction

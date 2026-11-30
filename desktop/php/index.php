@@ -617,7 +617,7 @@ if ($htmlLang == '') $htmlLang = 'en-US';
 								</a>
 							</li>
 							<li>
-								<a id="bt_jsErrorModal" style="display:none;">
+								<a id="bt_jsErrorModal" style="display:none;" aria-label="{{Erreur Javascript}}">
 									<i class="fas fa-exclamation-triangle" title="{{Erreur Javascript}}"></i>
 								</a>
 							</li>

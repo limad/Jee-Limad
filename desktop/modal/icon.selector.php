@@ -149,7 +149,7 @@ sendVarToJS([
     </div>
     <input class="form-control" placeholder="{{Rechercher}}" id="in_searchIconSelector">
     <div class="input-group-btn">
-      <a id="bt_resetIconSelectorSearch" class="btn roundedRight" style="width:30px"><i class="fas fa-times"></i> </a>
+      <a id="bt_resetIconSelectorSearch" class="btn roundedRight" style="width:30px" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i> </a>
     </div>
     <div id="bt_cancelConfirm" class="input-group-btn">
     </div>

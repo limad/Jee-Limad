@@ -20,7 +20,7 @@ $productName = config::byKey('product_name');
 		<div class="input-group" style="margin-bottom:5px;">
 			<input class="form-control roundedLeft" placeholder="{{Rechercher}}" id="in_searchConfig">
 			<div class="input-group-btn">
-				<button type="button" id="bt_resetConfigSearch" class="btn" style="width:30px"><i class="fas fa-times"></i> </button>
+				<button type="button" id="bt_resetConfigSearch" class="btn" style="width:30px" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i> </button>
 			</div>
 			<div class="input-group-btn">
 				<button type="button" id="bt_saveGeneraleConfig" class="btn btn-success roundedRight" type="button"><i class="fas fa-check-circle"></i> {{Sauvegarder}}</button>

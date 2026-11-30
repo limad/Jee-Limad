@@ -52,8 +52,8 @@ $plugins_list = plugin::listPlugin(false, true);
     <div class="input-group" style="margin-bottom:5px;">
       <input class="form-control roundedLeft" placeholder="{{Rechercher}}" id="in_searchPlugin"/>
       <div class="input-group-btn">
-        <button type="button" id="bt_resetPluginSearch" class="btn" style="width:30px"><i class="fas fa-times"></i>
-        </button><button type="button" class="btn roundedRight" id="bt_displayAsTable" data-card=".pluginDisplayCard" data-container=".pluginListContainer" data-state="0"><i class="fas fa-grip-lines"></i></button>
+        <button type="button" id="bt_resetPluginSearch" class="btn" style="width:30px" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i>
+        </button><button type="button" class="btn roundedRight" id="bt_displayAsTable" data-card=".pluginDisplayCard" data-container=".pluginListContainer" data-state="0" aria-label="{{Affichage en liste}}"><i class="fas fa-grip-lines"></i></button>
       </div>
     </div>
     <div class="panel">
@@ -90,7 +90,7 @@ $plugins_list = plugin::listPlugin(false, true);
             $div .= '<span>'.$plugin->getSource() .' </span>';
             $div .= '<span>'.$plugin->getAuthor().' </span>';
             $div .= '<span>'.$plugin->getCategory().'</span>';
-            $div .= ' <button type="button" class="btn btn-default btn-xs bt_openPluginPage"><i class="fas fa-share"></i></button>';
+            $div .= ' <button type="button" class="btn btn-default btn-xs bt_openPluginPage" aria-label="{{Ouvrir la page du plugin}}"><i class="fas fa-share"></i></button>';
             $div .= '</span>';
 
             $div .= '</div>';
