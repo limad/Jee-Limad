@@ -736,6 +736,9 @@ const jeeDialog = (function() {
       toastContainer = document.createElement('div')
       toastContainer.setAttribute('id', _options.id)
       toastContainer.addClass('jeeToastContainer', _options.positionClass)
+      //Lot 70 : notifications annoncées par les lecteurs d'écran (erreurs : role="alert", ci-dessous)
+      toastContainer.setAttribute('aria-live', 'polite')
+      toastContainer.setAttribute('aria-relevant', 'additions')
       document.body.appendChild(toastContainer)
     } else {
       if (_options.emptyBefore) {
@@ -746,6 +749,7 @@ const jeeDialog = (function() {
     //Main toast div:
     const toast = document.createElement('div')
     toast.addClass('jeeToast', 'toast', 'toast-' + _options.level)
+    if (_options.level == 'error' || _options.level == 'danger') toast.setAttribute('role', 'alert')
     //Child title div:
     const toastTitle = document.createElement('div')
     toastTitle.addClass('jeeToast', 'toastTitle')

@@ -171,7 +171,12 @@ $loadBootstrap = $loadJquery && config::byKey('core::bootstrapless', 'core', 0) 
 ?>
 
 <!DOCTYPE html>
-<html lang="en-US" translate="no" class="notranslate">
+<?php
+//Lot 70 : langue de la page = langue de Jeedom (fr_FR -> fr-FR), pour les lecteurs d'écran et la césure
+$htmlLang = preg_replace('/[^A-Za-z-]/', '', str_replace('_', '-', (string) $configs['language']));
+if ($htmlLang == '') $htmlLang = 'en-US';
+?>
+<html lang="<?php echo $htmlLang; ?>" translate="no" class="notranslate">
 
 <head>
 	<meta charset="utf-8">

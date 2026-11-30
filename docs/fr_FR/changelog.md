@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.67 (Jee-Limad, branche alpha)
+
+## Amélioration
+
+- Langue de la page : l'interface se déclare dans la langue choisie dans Jeedom (français : `fr-FR`) au lieu de l'anglais ; les lecteurs d'écran la lisent avec la bonne prononciation. Les notifications (succès, avertissements, erreurs) sont annoncées par les lecteurs d'écran, les erreurs en priorité. Aucun changement à l'écran.
+
 # 4.5.3.66 (Jee-Limad, branche alpha)
 
 ## Amélioration
