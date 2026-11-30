@@ -131,6 +131,35 @@ jeedomUtils.initTabsKeyboard = function(_root) {
   (_root || document).querySelectorAll('ul.nav-tabs > li:not(.disabled) > a:not([href]):not([tabindex])').forEach(function(_a) {
     _a.setAttribute('tabindex', '0')
   })
+  jeedomUtils.syncTabsAria(_root)
+}
+
+/* Lot 68 : aria-selected des onglets qui ont role="tab", tenu sur li.active (une barre, ou toute la page).
+L'attribut n'est écrit que s'il change. Les onglets sans role="tab" ne sont pas touchés. */
+jeedomUtils.syncTabsAria = function(_root) {
+  var scope = _root || document
+  var tabs = scope.matches?.('ul.nav-tabs') ? scope.querySelectorAll(':scope > li > a[role="tab"]') : scope.querySelectorAll('ul.nav-tabs > li > a[role="tab"]')
+  tabs.forEach(function(_a) {
+    var selected = _a.parentElement.classList.contains('active') ? 'true' : 'false'
+    if (_a.getAttribute('aria-selected') !== selected) _a.setAttribute('aria-selected', selected)
+  })
+}
+
+/* Lot 68 : onglet qui reçoit le focus à Flèche gauche/droite, Début ou Fin, dans la même barre : onglets
+li.disabled, masqués ou non focalisables sautés, bouclage aux extrémités. Le focus seul bouge : l'onglet n'est
+pas activé (activation manuelle par Entrée/Espace, car elle peut charger du contenu ou lancer du code de plugin). */
+jeedomUtils.tabsArrowTarget = function(_tab, _key) {
+  var ul = _tab.parentElement?.parentElement
+  if (ul == null) return null
+  var tabs = Array.from(ul.querySelectorAll(':scope > li:not(.disabled) > a')).filter(function(_a) {
+    return _a.tabIndex >= 0 && _a.getClientRects().length > 0 && getComputedStyle(_a).visibility !== 'hidden'
+  })
+  if (tabs.length == 0) return null
+  var i = tabs.indexOf(_tab)
+  if (_key == 'Home') return tabs[0]
+  if (_key == 'End') return tabs[tabs.length - 1]
+  if (_key == 'ArrowRight') return tabs[i < 0 ? 0 : (i + 1) % tabs.length]
+  return tabs[i < 0 ? tabs.length - 1 : (i - 1 + tabs.length) % tabs.length]
 }
 
 jeedomUtils.checkPageModified = function() {
@@ -294,6 +323,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (tab == null) return
     setTimeout(function() {
       jeedomUtils.revealActiveTab(tab.closest('.nav-tabs'))
+      jeedomUtils.syncTabsAria(tab.closest('.nav-tabs'))
     }, 50)
   })
   document.addEventListener('focusin', function(event) {
@@ -320,10 +350,21 @@ document.addEventListener('DOMContentLoaded', function() {
       }
     }).observe(document.body, { childList: true, subtree: true })
   }
+  //Lot 68 : Flèche gauche/droite, Début, Fin déplacent le focus entre les onglets de la barre (sans les activer,
+  //sans faire défiler la page) ; la barre défilante suit (focusin du lot 63).
   document.addEventListener('keydown', function(event) {
-    if ((event.key !== 'Enter' && event.key !== ' ') || event.ctrlKey || event.altKey || event.metaKey) return
+    if (event.ctrlKey || event.altKey || event.metaKey) return
     var tab = event.target
     if (!tab.matches?.('ul.nav-tabs > li > a')) return
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight' || event.key === 'Home' || event.key === 'End') {
+      if (event.shiftKey) return
+      var next = jeedomUtils.tabsArrowTarget(tab, event.key)
+      if (next == null) return
+      event.preventDefault()
+      if (next !== tab) next.focus({ preventScroll: true })
+      return
+    }
+    if (event.key !== 'Enter' && event.key !== ' ') return
     if (tab.hasAttribute('href') && (event.key === 'Enter' || !tab.matches('[data-toggle="tab"], [role="tab"]'))) return
     event.preventDefault()
     tab.click()
@@ -342,6 +383,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
   //custom jQuery event can't use pur js event listener
   if (typeof jQuery === 'function') {
+    //Lot 68 : onglet ouvert par Bootstrap sans clic (.tab('show')) : aria-selected à jour
+    $('body').on('shown.bs.tab', '.nav-tabs a', function(event) {
+      jeedomUtils.syncTabsAria(event.target.closest('.nav-tabs'))
+    })
     $('body').on('shown.bs.tab', '.nav-tabs a', function(event) {
       if (event.target.getAttribute('data-target') == '' && event.target.getAttribute('href') == '') return
       if (event.target.closest('.ui-dialog-content')?.innerHTML !== undefined) return

@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.65 (Jee-Limad, branche alpha)
+
+## Amélioration
+
+- Onglets au clavier : les flèches gauche et droite, Début et Fin font passer le focus d'un onglet à l'autre dans la même barre (onglets désactivés ou masqués sautés, retour au début après le dernier), sans faire défiler la page ; l'onglet s'ouvre toujours avec Entrée ou Espace. Sur petit écran, l'onglet atteint est ramené dans la zone visible de la barre. Les lecteurs d'écran savent quel onglet est ouvert (`aria-selected`, onglets du core et des plugins qui ont des rôles ARIA). Le fonctionnement à la souris et l'ordre de passage avec Tab ne changent pas.
+
 # 4.5.3.64 (Jee-Limad, branche alpha)
 
 ## Amélioration
