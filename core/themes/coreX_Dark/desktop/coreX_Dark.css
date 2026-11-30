@@ -47,6 +47,18 @@ div.div_viewZone { background-color: oklch(0.0 0.0 0.0 / 0.5); border-radius: va
 }
 #div_displayObject > a { background-color: var(--btnEq-default-color) !important; border-radius: var(--border-radius) !important; }
 
+/* Lot 83 : en-tête des widgets coloré selon la catégorie (Jeedom 4.6.2, retiré par 15d32ffae) */
+.scenario.scenario-widget .widget-name { background-color: rgb(from var(--cat-scenario-color) r g b / var(--opacity)) !important; }
+[data-category=security]>.widget-name { background-color: rgb(from var(--cat-security-color) r g b / var(--opacity)); }
+[data-category=heating]>.widget-name { background-color: rgb(from var(--cat-heating-color) r g b / var(--opacity)); }
+[data-category=automatism]>.widget-name { background-color: rgb(from var(--cat-automatism-color) r g b / var(--opacity)); }
+[data-category=light]>.widget-name { background-color: rgb(from var(--cat-light-color) r g b / var(--opacity)); }
+[data-category=opening]>.widget-name { background-color: rgb(from var(--cat-opening-color) r g b / var(--opacity)); }
+[data-category=multimedia]>.widget-name { background-color: rgb(from var(--cat-multimedia-color) r g b / var(--opacity)); }
+[data-category=energy]>.widget-name { background-color: rgb(from var(--cat-energy-color) r g b / var(--opacity)); }
+[data-category='']>.widget-name { background-color: rgb(from var(--cat-other-color) r g b / var(--opacity)); }
+:not(.batteryListContainer) > .eqLogic-widget:not([data-category]) > .widget-name { background-color: rgb(from var(--cat-other-color) r g b / var(--opacity)); }
+
 .eqLogic-widget > .widget-name a, .scenario-widget > .widget-name a,
 .eqLogic-widget > span:first-child.statusCmd i { color: var(--eqTitle-color) !important; font-size: 16px !important; }
 .eqLogic-widget > .widget-name a:hover, .scenario-widget > .widget-name a:hover { color: var(--linkHoverLight-color) !important; }

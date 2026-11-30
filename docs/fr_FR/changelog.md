@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.76 (Jee-Limad, branche alpha)
+
+## Correction
+
+- Dashboard : l'en-tête des widgets reprend la couleur de sa catégorie (chauffage, lumière, sécurité…) quand l'option « catégories colorées » est active, comme dans Jeedom 4.6.2. En thème clair, le nom des équipements n'est plus blanc sur fond blanc.
+
 # 4.5.3.75 (Jee-Limad, branche alpha)
 
 ## Accessibilité

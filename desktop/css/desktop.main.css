@@ -1031,13 +1031,19 @@ div.eqLogicZone {
   user-select: none;
 }
 /* ____________________DASHBOARD */
+  /* Lot 83 : catégories non colorées, en-tête transparent et titre en couleur de lien (Jeedom 4.6.2) ;
+     !important de la couche base : passe devant le !important du titre des thèmes (couche theme) */
+  body[data-coloredcats="0"] div.eqLogic-widget .widget-name,
+  body[data-coloredcats="0"] div.scenario.scenario-widget .widget-name {
+    background: transparent !important;
+  }
   body[data-coloredcats="0"] div.eqLogic-widget .widget-name > a,
   body[data-coloredcats="0"] div.scenario.scenario-widget .widget-name  > a,
   body[data-coloredcats="0"] div.eqLogic-widget span.cmd.refresh > i,
   body[data-coloredcats="0"] div.eqLogic-widget span.panelLink > i,
   body[data-coloredcats="0"] div.eqLogic-widget > span.cmd.editOptions::after,
   body[data-coloredcats="0"] .counterReorderJeedom {
-    color: var(--link-color);
+    color: var(--link-color) !important;
   }
 
   div.div_displayEquipement {
