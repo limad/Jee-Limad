@@ -1,5 +1,14 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.78 (Jee-Limad, branche alpha)
+
+## Accessibilité
+
+- Historique, Timeline, Sauvegardes, Base de données, Système, Logs, Configuration, Objet, Scénario : les champs et listes déroulantes restants ont un nom lu par les lecteurs d'écran (dates, groupement, type de graphique, dossier, commandes SQL, envoi des sauvegardes…).
+- Champs précédés d'un intitulé (Latitude, Longitude, CP, Ville…) ou placés après leur libellé dans un groupe à plusieurs libellés : le nom est relié automatiquement, plugins compris. Boutons d'envoi de fichier nommés d'après leur texte.
+- Onglets : `aria-controls` pointe vers le vrai panneau (au lieu de « home »/« profile »), ou est retiré s'il n'y en a pas ; les onglets « Retour à la liste » (Objet, Scénario) ont un nom.
+- Historique, Rapports, Vues : les listes latérales ne contiennent plus que des éléments de liste.
+
 # 4.5.3.77 (Jee-Limad, branche alpha)
 
 ## Correction
