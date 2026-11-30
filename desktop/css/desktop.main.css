@@ -4540,8 +4540,17 @@ div.eqLogic-widget.editingMode .panelLink {
       left:-4px;
       right:-4px;
     }
+    /* Lot 89 : texte masqué visuellement mais gardé pour les lecteurs d'écran (nom des boutons, liens et onglets réduits à l'icône) */
     [data-page="administration"] ul.nav-tabs.nav-primary li a > span {
-      display: none;
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
     }
     [data-page="administration"] ul.nav-tabs.nav-primary li {
       min-width: 5%;
@@ -4571,8 +4580,20 @@ div.eqLogic-widget.editingMode .panelLink {
       font-size: 16px;
     }
 
-    .hidden-1280 {
+    .hidden-1280:not(span) {
       display: none;
+    }
+    /* Lot 89 : texte masqué visuellement mais gardé pour les lecteurs d'écran (nom des boutons, liens et onglets réduits à l'icône) */
+    span.hidden-1280 {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
     }
   }
 
@@ -4650,9 +4671,21 @@ div.eqLogic-widget.editingMode .panelLink {
       max-height: 300px !important;
     }
 
-    .hidden-768,
+    .hidden-768:not(span),
     .displayTableRight {
       display: none !important;
+    }
+    /* Lot 89 : texte masqué visuellement mais gardé pour les lecteurs d'écran (nom des boutons, liens et onglets réduits à l'icône) */
+    span.hidden-768 {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
     }
     div[class*="DisplayCard"].displayAsTable .name,
     div.objectDisplayCard.displayAsTable:not(:hover) .name,
@@ -4755,8 +4788,20 @@ div.eqLogic-widget.editingMode .panelLink {
       max-height: calc(100% - 80px);
     }
 
-    .hidden-992 {
+    .hidden-992:not(span) {
       display: none;
+    }
+    /* Lot 89 : texte masqué visuellement mais gardé pour les lecteurs d'écran (nom des boutons, liens et onglets réduits à l'icône) */
+    span.hidden-992 {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
     }
 
     div.objectPreview {

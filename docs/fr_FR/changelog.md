@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.82 (Jee-Limad, branche alpha)
+
+## Accessibilité
+
+- Petits écrans : les boutons, liens et onglets réduits à leur icône (texte masqué sous 768, 992 ou 1280 px) gardent leur nom pour les lecteurs d'écran. Le texte est masqué visuellement au lieu d'être retiré. Aucun changement à l'écran.
+
 # 4.5.3.81 (Jee-Limad, branche alpha)
 
 ## Accessibilité
