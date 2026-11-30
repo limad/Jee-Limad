@@ -366,6 +366,12 @@ div.jeeDialog {
   z-index: 1020;
 }
 
+/* Lot 69 : la modale prend elle-même le focus à l'ouverture (tabindex="-1", sans champ à focaliser) :
+pas d'anneau sur tout le cadre ; les boutons et champs gardent le leur. */
+div.jeeDialog[tabindex="-1"]:focus {
+  outline: none;
+}
+
 div.jeeDialog.jeeDialogMain > div.resizer,
 div.jeeresizer {
   display: block;

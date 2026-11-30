@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.66 (Jee-Limad, branche alpha)
+
+## Amélioration
+
+- Fenêtres (configuration d'équipement ou de commande, historique, fenêtres des plugins, messages, confirmations, saisies) : à l'ouverture, le focus va dans la fenêtre ; avec Tab, il y reste tant qu'elle est ouverte (fenêtres à fond grisé) ; Échap la ferme, sauf pendant une saisie dans un champ (un message se ferme comme avec OK, une confirmation comme avec Annuler, y compris quand le bouton Annuler a le focus) ; à la fermeture, le focus revient sur l'élément qui l'a ouverte. Les lecteurs d'écran annoncent la fenêtre par son titre (ou son message) et nomment les boutons Fermer et Agrandir. Le fonctionnement à la souris ne change pas.
+
 # 4.5.3.65 (Jee-Limad, branche alpha)
 
 ## Amélioration

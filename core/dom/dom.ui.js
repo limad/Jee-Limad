@@ -864,6 +864,123 @@ const jeeDialog = (function() {
     return _options
   }
 
+  /* Lot 69 : modales accessibles. Rôle et nom accessible (titre, sinon message), boutons d'en-tête nommés,
+  focus porté dans la modale à l'ouverture et rendu au déclencheur à la fermeture, Tab gardé dans la modale
+  à voile la plus haute, Échap ferme la modale principale (hors champs de saisie) et l'alerte (= OK). */
+  let dialogAriaSeq = 0
+  function setDialogAria(_container, _params) {
+    _container.setAttribute('role', _params.isMainDialog ? 'dialog' : 'alertdialog')
+    if (_params.backdrop) _container.setAttribute('aria-modal', 'true')
+    else _container.removeAttribute('aria-modal')
+    if (!_container.hasAttribute('tabindex')) _container.setAttribute('tabindex', '-1')
+    const title = _container.querySelector(':scope > .jeeDialogTitle > span.title')
+    const message = _params.isMainDialog ? null : _container.querySelector(':scope > .jeeDialogContent > div')
+    //Modale principale : toujours nommée par son titre (souvent rempli plus tard par le contenu chargé)
+    const label = (title && (_params.isMainDialog || title.textContent.trim() !== '')) ? title : message
+    if (label) {
+      if (!label.id) label.id = 'jeeDialogLabel' + (++dialogAriaSeq)
+      _container.setAttribute('aria-labelledby', label.id)
+    }
+    if (message && message !== label) {
+      if (!message.id) message.id = 'jeeDialogLabel' + (++dialogAriaSeq)
+      _container.setAttribute('aria-describedby', message.id)
+    }
+    _container.querySelectorAll(':scope > .jeeDialogTitle button.btClose').forEach(_bt => _bt.setAttribute('aria-label', '{{Fermer}}'))
+    _container.querySelectorAll(':scope > .jeeDialogTitle button.btToggleMaximize').forEach(_bt => _bt.setAttribute('aria-label', '{{Agrandir ou restaurer}}'))
+  }
+
+  function rememberOpener(_container) {
+    const active = document.activeElement
+    if (active && active !== document.body && !_container.contains(active)) _container._jeeOpener = active
+  }
+
+  function focusIntoDialog(_container) {
+    if (!_container.isConnected || _container.contains(document.activeElement)) return
+    if (_container.getClientRects().length == 0) return
+    _container.focus({ preventScroll: true })
+  }
+
+  function restoreOpener(_container) {
+    const opener = _container._jeeOpener
+    _container._jeeOpener = null
+    if (!opener || !opener.isConnected || opener.getClientRects().length == 0) return
+    const active = document.activeElement
+    //Focus déjà placé ailleurs (autre modale, page) : ne pas le reprendre
+    if (active && active !== document.body && !_container.contains(active)) return
+    opener.focus({ preventScroll: true })
+  }
+
+  function topModalDialog() {
+    let top = null, topZ = -Infinity
+    document.querySelectorAll('div.jeeDialog[aria-modal="true"]').forEach(_dialog => {
+      if (_dialog.getClientRects().length == 0) return
+      const style = getComputedStyle(_dialog)
+      if (style.display == 'none' || style.visibility == 'hidden') return
+      const z = parseInt(style.zIndex) || 0
+      if (z >= topZ) {
+        top = _dialog
+        topZ = z
+      }
+    })
+    return top
+  }
+
+  function dialogFocusables(_dialog) {
+    return Array.from(_dialog.querySelectorAll('a[href], button, input, select, textarea, iframe, summary, [contenteditable="true"], [contenteditable=""], [tabindex]')).filter(_el => {
+      if (_el.disabled || _el.tabIndex < 0 || _el.type === 'hidden') return false
+      if (_el.getClientRects().length == 0) return false
+      return getComputedStyle(_el).visibility !== 'hidden'
+    })
+  }
+
+  document.addEventListener('keydown', function(event) {
+    if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey) return
+    if (event.key === 'Tab') {
+      const dialog = topModalDialog()
+      if (dialog == null) return
+      const active = document.activeElement
+      const inside = dialog.contains(active)
+      //Focus dans un élément flottant hors page (calendrier, autocomplétion…) : laissé à son composant
+      if (!inside && active && active !== document.body && !active.closest('#div_pageContainer, #div_mainContainer, #jeedomMenuBar')) return
+      const list = dialogFocusables(dialog)
+      if (list.length == 0) {
+        event.preventDefault()
+        dialog.focus({ preventScroll: true })
+        return
+      }
+      if (!inside) {
+        event.preventDefault()
+        ;(event.shiftKey ? list[list.length - 1] : list[0]).focus()
+        return
+      }
+      const index = list.indexOf(active)
+      if (event.shiftKey && (index === 0 || active === dialog)) {
+        event.preventDefault()
+        list[list.length - 1].focus()
+      } else if (!event.shiftKey && index === list.length - 1) {
+        event.preventDefault()
+        list[0].focus()
+      }
+      return
+    }
+    if (event.key === 'Escape') {
+      const target = event.target
+      if (!target.closest) return
+      const alert = target.closest('div.jeeDialog.jeeDialogAlert')
+      if (alert != null) {
+        event.preventDefault()
+        alert.querySelector('button[data-type="confirm"]')?.click()
+        return
+      }
+      const dialog = target.closest('div.jeeDialog.jeeDialogMain')
+      if (dialog == null || dialog._jeeDialog == undefined) return
+      if (target.matches('input, textarea, select, [contenteditable]') || target.closest('.CodeMirror, [contenteditable]')) return
+      if (dialog.querySelector(':scope > .jeeDialogFooter button[data-type="cancel"]')) return //Échap déjà traité (bouton Annuler)
+      event.preventDefault()
+      dialog._jeeDialog.close()
+    }
+  })
+
   function setDialog(_container) {
     let _params = _container._jeeDialog.options
     let defaultParams = {
@@ -967,7 +1084,7 @@ const jeeDialog = (function() {
         if (buttonEL.getAttribute('data-type') === 'cancel') {
           _container.addEventListener('keyup', function(event) {
             if (event.key !== 'Escape') return
-            if (event.target.getAttribute('data-type') === 'cancel') return //Avoid double call with button focused
+            //Lot 69 : un bouton focalisé ne réagit pas à Échap, donc pas de double appel : Échap annule aussi depuis le bouton Annuler
             event.preventDefault()
             event.target.closest('div.jeeDialog').querySelector('button[data-type="cancel"]')?.click()
           })
@@ -977,6 +1094,8 @@ const jeeDialog = (function() {
     }
 
     _container.append(...template.children)
+    setDialogAria(_container, _params)
+    rememberOpener(_container)
     return _container
   }
 
@@ -1164,6 +1283,7 @@ const jeeDialog = (function() {
         dialog._jeeDialog.options.beforeClose()
         dialog.remove()
         cleanBackdrop()
+        restoreOpener(dialog)
       }
     }
 
@@ -1260,6 +1380,7 @@ const jeeDialog = (function() {
         dialog._jeeDialog.options.beforeClose()
         dialog.remove()
         cleanBackdrop()
+        restoreOpener(dialog)
       }
     }
 
@@ -1366,6 +1487,7 @@ const jeeDialog = (function() {
         dialog._jeeDialog.options.beforeClose()
         dialog.remove()
         cleanBackdrop()
+        restoreOpener(dialog)
       }
     }
 
@@ -1610,6 +1732,7 @@ const jeeDialog = (function() {
         options: _options,
         dialog: dialogContainer,
         show: function() {
+          rememberOpener(this.dialog)
           setBackDrop(_options, true)
           this.dialog._jeeDialog.options.onShown()
           this.dialog.seen()
@@ -1625,11 +1748,13 @@ const jeeDialog = (function() {
           this.dialog.addClass('active')
           setTimeout(function() {
             dialogContainer.querySelector('button[data-type="confirm"]')?.focus()
+            focusIntoDialog(dialogContainer)
           })
         },
         hide: function() {
           this.dialog.unseen()
           cleanBackdrop()
+          restoreOpener(this.dialog)
         },
         close: function() {
           this.dialog._jeeDialog.options.beforeClose()
@@ -1641,6 +1766,7 @@ const jeeDialog = (function() {
           let _dialog = document.querySelectorAll('div.jeeDialog.jeeDialogMain:not(.hidden)')
           _dialog[_dialog.length - 1]?.addClass('active')
           cleanBackdrop()
+          restoreOpener(this.dialog)
         },
         destroy: function() {
           this.dialog.remove()
