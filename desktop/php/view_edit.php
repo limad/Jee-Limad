@@ -8,7 +8,7 @@ if (!isConnect('admin')) {
 	<div class="col-lg-2 col-md-3 col-sm-4">
 		<div class="bs-sidebar">
 			<ul id="ul_view" class="nav nav-list bs-sidenav">
-				<button type="button" id="bt_addView" class="btn btn-default" style="width : 100%;margin-top : 5px;margin-bottom: 5px;"><i class="fas fa-plus-circle"></i> {{Créer une vue}}</button>
+				<li><button type="button" id="bt_addView" class="btn btn-default" style="width : 100%;margin-top : 5px;margin-bottom: 5px;"><i class="fas fa-plus-circle"></i> {{Créer une vue}}</button></li>
 				<li class="filter" style="margin-bottom: 5px;"><input class="filter form-control input-sm" placeholder="{{Rechercher}}" style="width: 100%" /></li>
 				<?php
 				foreach ((view::all()) as $view) {

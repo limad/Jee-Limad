@@ -103,4 +103,8 @@ div.CodeMirror .CodeMirror-matchingbracket { text-decoration: underline; color: 
 .btn.btn-primary {
   --btn-hover-mix: #fff;
 }
+
+/* Lot 84 : règles perdues le 17/06 (15d32ffae), rétablies telles qu'avant */
+.timeCmd.label { background: rgb(from var(--bg-color) r g b / var(--timeCmd-bg-opacity)); }
+div.CodeMirror .CodeMirror-scrollbar-filler { background: transparent; }
 }

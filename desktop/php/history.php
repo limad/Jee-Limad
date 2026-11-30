@@ -11,8 +11,8 @@ $date = array(
 	<br>
 	<div class="col-lg-3 col-sm-4 col-xs-12">
 		<div class="input-group input-group-sm">
-			<input id="in_startDate" class="form-control input-sm in_datepicker roundedLeft" style="width: 90px;" value="<?php echo $date['start'] ?>" />
-			<input id="in_endDate" class="form-control input-sm in_datepicker" style="width: 90px;" value="<?php echo $date['end'] ?>" />
+			<input id="in_startDate" aria-label="{{Date de début}}" class="form-control input-sm in_datepicker roundedLeft" style="width: 90px;" value="<?php echo $date['start'] ?>" />
+			<input id="in_endDate" aria-label="{{Date de fin}}" class="form-control input-sm in_datepicker" style="width: 90px;" value="<?php echo $date['end'] ?>" />
 			<button type="button" class="btn btn-success btn-sm roundedRight" id='bt_validChangeDate' title="{{Attention : une trop grande plage de dates peut mettre très longtemps à être calculée ou même ne pas s'afficher.}}">
 				<i class="fas fa-check"></i>
 			</button>
@@ -21,7 +21,7 @@ $date = array(
 
 	<div class="col-lg-8 col-sm-10 col-xs-12 pull-right">
 		<div class="input-group input-group-sm" style="float: right;">
-			<select class="fullCorner input-sm" id="sel_groupingType" style="width: 180px;">
+			<select class="fullCorner input-sm" id="sel_groupingType" aria-label="{{Groupement}}" style="width: 180px;">
 				<option value="">{{Aucun groupement}}</option>
 				<option value="sum::hour">{{Somme par heure}}</option>
 				<option value="average::hour">{{Moyenne par heure}}</option>
@@ -45,14 +45,14 @@ $date = array(
 				<option value="high::year">{{Maximum par année}}</option>
 			</select>
 
-			<select class="fullCorner input-sm" id="sel_chartType" style="width: 100px;">
+			<select class="fullCorner input-sm" id="sel_chartType" aria-label="{{Type de graphique}}" style="width: 100px;">
 				<option value="line">{{Ligne}}</option>
 				<option value="area">{{Aire}}</option>
 				<option value="column">{{Barre}}</option>
 			</select>
 
-			<span>{{Variation}} <input type="checkbox" id="cb_derive" /></span>
-			<span>{{Escalier}} <input type="checkbox" id="cb_step" /></span>
+			<span>{{Variation}} <input type="checkbox" id="cb_derive" aria-label="{{Variation}}" /></span>
+			<span>{{Escalier}} <input type="checkbox" id="cb_step" aria-label="{{Escalier}}" /></span>
 			<button type="button" id="bt_compare" class="btn btn-sm btn-success disabled roundedLeft"><i class="fas fa-greater-than-equal"></i> {{Comparer}}
 			</button><button type="button" id="bt_clearGraph" class="btn btn-sm btn-warning roundedRight" title="{{Vide l'affichage des courbes sur la zone.}}">
 				<i class="fas fa-times"></i> {{Affichage}}
@@ -77,7 +77,7 @@ $date = array(
 					</span>
 				</div>
 			</li>
-			<div id="historyCalculs"></div>
+			<li id="historyCalculs"></li>
 		</ul>
 
 		<ul id="ul_history" class="nav nav-list bs-sidenav">
@@ -103,8 +103,9 @@ $date = array(
 				$_echo = '';
 				if ($object_id != $eqLogic->getObject_id()) {
 					if ($object_id != -1) {
-						$_echo .= '</div>';
+						$_echo .= '</ul></li>';
 					}
+					$_echo .= '<li class="historyObject">';
 					$object = $eqLogic->getObject();
 					if (is_object($object)) {
 						if ($object->getConfiguration('useCustomColor') == 1) {
@@ -116,7 +117,7 @@ $date = array(
 						$_echo .= '<span class="label label-default cursor displayObject" data-object_id="o' . $eqLogic->getObject_id() . '">' . __('Aucun', __FILE__) . ' <i class="fas fa-arrow-circle-right"></i></span>';
 					}
 					$_echo .= '<br/>';
-					$_echo .= '<div class="cmdList" data-object_id="o' . $eqLogic->getObject_id() . '" style="display:none;margin-left : 20px;">';
+					$_echo .= '<ul class="cmdList" data-object_id="o' . $eqLogic->getObject_id() . '" style="display:none;margin-left : 20px;padding-left: 0;list-style: none;">';
 				}
 				$class = 'history';
 				if (!$eqLogic->getIsEnable()) $class = 'history disabled';
@@ -127,6 +128,9 @@ $date = array(
 				$_echo .= secureXSS($cmd->getEqLogic()->getName() . ' - ' . $cmd->getName()) . '</a></li>';
 				echo $_echo;
 				$object_id = $eqLogic->getObject_id();
+			}
+			if ($object_id != -1) {
+				echo '</ul></li>';
 			}
 
 

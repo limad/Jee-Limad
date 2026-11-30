@@ -80,7 +80,7 @@ if (file_exists(__DIR__ . '/../../data/systemCustomCmd.json')) {
   <div class="col-lg-10 col-md-9 col-sm-8">
     <div class="alert alert-info" id="h3_executeCommand">{{Cliquez sur une commande à gauche ou tapez une commande personnalisée ci-dessous}}</div>
     <div class="input-group">
-      <input id="in_specificCommand" class="form-control roundedLeft" />
+      <input id="in_specificCommand" aria-label="{{Commande}}" class="form-control roundedLeft" />
       <div class="input-group-btn">
         <button type="button" id="bt_validateSpecifiCommand" class="btn btn-warning roundedRight"><i class="fas fa-check"></i> {{OK}}</button>
       </div>

@@ -52,7 +52,7 @@ sendVarToJS('jeephp2js.tableList', $tableList);
             <!-- SQL UI OPERATION selector-->
             <div class="form-group">
               <div class="col-md-2 col-xs-3">
-                <select id="sqlOperation" class="form-control input-sm info">
+                <select id="sqlOperation" aria-label="{{Opération}}" class="form-control input-sm info">
                   <option value="SELECT">SELECT</option>
                   <option value="INSERT">INSERT</option>
                   <option value="UPDATE">UPDATE</option>
@@ -88,7 +88,7 @@ sendVarToJS('jeephp2js.tableList', $tableList);
                 <input id="checksqlwhere" type="checkbox" />WHERE
               </label>
               <div class="col-md-2 col-xs-3">
-                <select id="sqlWhere" class="form-control input-sm disabled">
+                <select id="sqlWhere" aria-label="{{Colonne}}" class="form-control input-sm disabled">
                   <?php
                   $options = '';
                   foreach ($tableList['cmd'] as $col) {
@@ -99,7 +99,7 @@ sendVarToJS('jeephp2js.tableList', $tableList);
                 </select>
               </div>
               <div class="col-md-1 col-xs-3">
-                <select id="sqlLike" class="form-control input-sm disabled">
+                <select id="sqlLike" aria-label="{{Opérateur}}" class="form-control input-sm disabled">
                   <option value="=">=</option>
                   <option value="LIKE">LIKE</option>
                 </select>
@@ -115,7 +115,7 @@ sendVarToJS('jeephp2js.tableList', $tableList);
 
       <label><i class="fas fa-database"></i> {{Commande SQL}}</label>
       <div class="input-group content">
-        <input id="in_specificCommand" class="form-control input-sm" type="text" />
+        <input id="in_specificCommand" aria-label="{{Commande SQL}}" class="form-control input-sm" type="text" />
         <div class="input-group-btn">
           <button type="button" id="bt_validateSpecificCommand" class="btn btn-warning btn-sm"><i class="fas fa-radiation"></i> {{Exécuter}} </button>
         </div>

@@ -373,7 +373,7 @@ if (!jeeFrontEnd.history) {
 
           let html = '<span class="label cursor displayObject" data-object_id="jeedom-config-calculs" style="background-color:var(--btn-default-color);color:var(--linkHoverLight-color);">{{Mes Calculs}} <i class="fas fa-arrow-circle-right"></i></span>'
           html += '<br/>'
-          html += '<div class="cmdList" data-object_id="jeedom-config-calculs" style="display:none;margin-left : 20px;">'
+          html += '<ul class="cmdList" data-object_id="jeedom-config-calculs" style="display:none;margin-left : 20px;padding-left: 0;list-style: none;">'
           for (const i in data) {
             if (isset(data[i].calcul) && data[i].calcul != '') {
               const dataName = data[i].name != '' ? data[i].name : data[i].calcul.substring(0, 40)
@@ -382,7 +382,7 @@ if (!jeeFrontEnd.history) {
               html += '</li>';
             }
           }
-          html += '</div><br/>'
+          html += '</ul><br/>'
           elCalculList.insertAdjacentHTML('beforeend', html)
           if (isOpened) elCalculList.querySelector('.displayObject').click()
         }

@@ -9,7 +9,7 @@ $report_path = __DIR__ . '/../../data/report/';
 	<div class="col-lg-2 col-md-3 col-sm-3" style="margin-top : 4px;">
 		<div class="bs-sidebar" style="margin-top : 4px;">
 			<ul id="ul_region" class="nav nav-list bs-sidenav">
-				<label><i class="fas fa-bars"></i> {{Type}}</label>
+				<li><label><i class="fas fa-bars"></i> {{Type}}</label></li>
 				<li class="cursor li_type active" data-type="view"><a>{{Vues}}</a></li>
 				<li class="cursor li_type" data-type="plan"><a>{{Design}}</a></li>
 				<li class="cursor li_type" data-type="plugin"><a>{{Plugin}}</a></li>
@@ -19,7 +19,7 @@ $report_path = __DIR__ . '/../../data/report/';
 		<hr class="hrPrimary">
 		<div class="bs-sidebar reportType view">
 			<ul id="ul_view" class="nav nav-list bs-sidenav">
-				<label><i class="far fa-image"></i> {{Vues}}</label>
+				<li><label><i class="far fa-image"></i> {{Vues}}</label></li>
 				<li class="filter" style="margin-bottom: 5px;"><input class="filter form-control input-sm" placeholder="{{Rechercher}}" style="width: 100%" /></li>
 				<?php
 				$echo = '';
@@ -34,7 +34,7 @@ $report_path = __DIR__ . '/../../data/report/';
 
 		<div class="bs-sidebar reportType plan" style="display:none">
 			<ul id="ul_plan" class="nav nav-list bs-sidenav">
-				<label><i class="fas fa-paint-brush"></i> {{Design}}</label>
+				<li><label><i class="fas fa-paint-brush"></i> {{Design}}</label></li>
 				<li class="filter" style="margin-bottom: 5px;"><input class="filter form-control input-sm" placeholder="{{Rechercher}}" style="width: 100%" /></li>
 				<?php
 				$echo = '';
@@ -49,7 +49,7 @@ $report_path = __DIR__ . '/../../data/report/';
 
 		<div class="bs-sidebar reportType plugin" style="display:none">
 			<ul id="ul_plan" class="nav nav-list bs-sidenav">
-				<label><i class="fas fa-tags"></i> {{Plugin}}</label>
+				<li><label><i class="fas fa-tags"></i> {{Plugin}}</label></li>
 				<li class="filter" style="margin-bottom: 5px;"><input class="filter form-control input-sm" placeholder="{{Rechercher}}" style="width: 100%" /></li>
 				<?php
 				$echo = '';
@@ -67,7 +67,7 @@ $report_path = __DIR__ . '/../../data/report/';
 
 		<div class="bs-sidebar reportType other" style="display:none">
 			<ul id="ul_plan" class="nav nav-list bs-sidenav">
-				<label><i class="fas fa-network-wired"></i> {{Autre}}</label>
+				<li><label><i class="fas fa-network-wired"></i> {{Autre}}</label></li>
 				<li class="filter" style="margin-bottom: 5px;"><input class="filter form-control input-sm" placeholder="{{Rechercher}}" style="width: 100%" /></li>
 				<li class="cursor li_reportType" data-type="other" data-id="eqAnalyse"><a>{{Analyse Equipements}}</a></li>
 				<li class="cursor li_reportType" data-type="other" data-id="health"><a>{{Santé}}</a></li>
@@ -80,7 +80,7 @@ $report_path = __DIR__ . '/../../data/report/';
 	<div class="col-lg-2 col-md-3 col-sm-3" style="margin-top : 4px;">
 		<div class="bs-sidebar" style="margin-top : 4px;">
 			<ul id="ul_report" class="nav nav-list bs-sidenav">
-				<label><i class="fas fa-clipboard-list"></i> {{Rapport(s)}}</label>
+				<li><label><i class="fas fa-clipboard-list"></i> {{Rapport(s)}}</label></li>
 				<li class="filter" style="margin-bottom: 5px;"><input class="filter form-control input-sm" placeholder="{{Rechercher}}" style="width: 100%" /></li>
 			</ul>
 		</div>

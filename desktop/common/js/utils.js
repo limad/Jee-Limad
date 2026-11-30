@@ -1274,24 +1274,65 @@ jeedomUtils.linkFormLabels = function(_root) {
   _root.querySelectorAll('.form-group').forEach(_group => {
     var own = _node => _node.closest('.form-group') === _group
     var labels = Array.from(_group.querySelectorAll('label.control-label')).filter(own)
-    if (labels.length != 1 || labels[0].hasAttribute('for') || labels[0].textContent.trim() == '') return
+    if (labels.length == 0) return
+    if (labels.length == 1 && (labels[0].hasAttribute('for') || labels[0].textContent.trim() == '')) return
     var fields = Array.from(_group.querySelectorAll(jeedomUtils.A11Y_FIELDS)).filter(own)
     if (fields.length == 0) return
-    var labelId = () => labels[0].id || (labels[0].id = 'jeeA11yLabel' + (++jeedomUtils.a11yLabelCount))
-    if (fields.length == 1) {
-      if (!jeedomUtils.a11yHasName(fields[0])) fields[0].setAttribute('aria-labelledby', labelId())
+    var idOf = _el => _el.id || (_el.id = 'jeeA11yLabel' + (++jeedomUtils.a11yLabelCount))
+    if (labels.length == 1 && fields.length == 1) {
+      if (!jeedomUtils.a11yHasName(fields[0])) fields[0].setAttribute('aria-labelledby', idOf(labels[0]))
       return
     }
-    //Lot 82 : plusieurs champs, chacun précédé d'un intitulé de colonne (div.control-label : Desktop, Mobile…)
     fields.forEach(_field => {
       if (jeedomUtils.a11yHasName(_field)) return
       var col = _field.closest('[class*="col-"]')
       if (!col || !own(col) || col.matches('label')) return
       var sub = col.previousElementSibling
-      if (!sub || sub.matches('label') || !sub.classList.contains('control-label') || sub.textContent.trim() == '') return
-      if (!sub.id) sub.id = 'jeeA11yLabel' + (++jeedomUtils.a11yLabelCount)
-      _field.setAttribute('aria-labelledby', labelId() + ' ' + sub.id)
+      if (!sub || sub.textContent.trim() == '' || sub.querySelector(jeedomUtils.A11Y_FIELDS)) return
+      //Lot 85 : libellé .control-label placé juste avant la colonne du champ (groupe à plusieurs libellés ou plusieurs champs)
+      if (sub.matches('label.control-label') && labels.includes(sub) && !sub.hasAttribute('for')) {
+        _field.setAttribute('aria-labelledby', idOf(sub))
+        return
+      }
+      //Lot 82 : plusieurs champs, chacun précédé d'un intitulé de colonne (div.control-label : Desktop, Mobile…)
+      if (labels.length != 1 || sub.matches('label') || !sub.classList.contains('control-label')) return
+      _field.setAttribute('aria-labelledby', idOf(labels[0]) + ' ' + idOf(sub))
     })
+  })
+}
+
+//Lot 85 : champ précédé d'un intitulé .input-group-addon (Latitude, Longitude, CP…) : aria-labelledby vers cet intitulé.
+jeedomUtils.linkInputAddons = function(_root) {
+  _root.querySelectorAll('.input-group > .input-group-addon + :is(' + jeedomUtils.A11Y_FIELDS + ')').forEach(_field => {
+    if (jeedomUtils.a11yHasName(_field)) return
+    var addon = _field.previousElementSibling
+    if (addon.textContent.trim() == '' || addon.querySelector(jeedomUtils.A11Y_FIELDS)) return
+    if (!addon.id) addon.id = 'jeeA11yLabel' + (++jeedomUtils.a11yLabelCount)
+    _field.setAttribute('aria-labelledby', addon.id)
+  })
+}
+
+//Lot 85 : bouton d'envoi de fichier (span.btn-file contenant le texte et l'input file) : aria-label = ce texte.
+jeedomUtils.nameFileButtons = function(_root) {
+  _root.querySelectorAll('.btn-file > input[type="file"]').forEach(_input => {
+    if (jeedomUtils.a11yHasName(_input)) return
+    var name = _input.parentNode.textContent.replace(/\s+/g, ' ').trim()
+    if (name != '') _input.setAttribute('aria-label', name)
+  })
+}
+
+//Lot 85 : onglet dont aria-controls vise un id absent (modèle « home »/« profile ») : id du panneau visé par
+//data-target ou href s'il existe, sinon l'attribut est retiré.
+jeedomUtils.fixTabControls = function(_root) {
+  _root.querySelectorAll('[role="tab"][aria-controls]').forEach(_tab => {
+    var id = _tab.getAttribute('aria-controls')
+    if (id != '' && document.getElementById(id)) return
+    var target = _tab.getAttribute('data-target') || _tab.getAttribute('href') || ''
+    if (/^#[A-Za-z][\w-]*$/.test(target) && document.getElementById(target.substring(1))) {
+      _tab.setAttribute('aria-controls', target.substring(1))
+    } else {
+      _tab.removeAttribute('aria-controls')
+    }
   })
 }
 
@@ -1340,8 +1381,11 @@ jeedomUtils.initA11y = function(_root) {
   _root.querySelectorAll('[data-title]').forEach(_tip => {
     jeedomUtils.setNameFromTooltip(_tip, _tip.getAttribute('data-title'))
   })
+  jeedomUtils.linkInputAddons(_root)
   jeedomUtils.linkFormLabels(_root)
   jeedomUtils.linkTableHeaders(_root)
+  jeedomUtils.nameFileButtons(_root)
+  jeedomUtils.fixTabControls(_root)
   jeedomUtils.nameWidgetFields(_root)
   jeedomUtils.nameCheckboxesByText(_root)
   jeedomUtils.hideDecorativeIcons(_root)

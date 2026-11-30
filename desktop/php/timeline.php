@@ -11,7 +11,7 @@ $date = array(
 	<div id="timelineBar" class="input-group">
 		<input id="in_searchTimeline" class="form-control input-sm roundedLeft" placeholder="{{Rechercher | nom | :not(nom)}}" style="flex: 6;flex-grow: 4;" />
 		<button type="button" id="bt_resetTimelineSearch" class="btn input-sm form-control noCorner" style="width:30px" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i></button>
-		<select class="form-control input-sm noCorner" style="width:200px;" id="sel_timelineFolder">
+		<select class="form-control input-sm noCorner" style="width:200px;" id="sel_timelineFolder" aria-label="{{Dossier}}">
 			<?php
 				$options = '<option value="main">{{Principal}}</option>';	
 				$options .= '<optgroup label="{{Timelines}}">';

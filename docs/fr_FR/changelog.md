@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.79 (Jee-Limad, branche alpha)
+
+## Correction
+
+- Les modifications annoncées en 4.5.3.77 (règles de thème rétablies) et 4.5.3.78 (accessibilité des champs, onglets et listes latérales) n'avaient pas été incluses dans ces versions : elles le sont maintenant.
+
 # 4.5.3.78 (Jee-Limad, branche alpha)
 
 ## Accessibilité

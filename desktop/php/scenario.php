@@ -186,7 +186,7 @@ sendVarToJS([
 			</div>
 		</div>
 		<ul class="nav nav-tabs" role="tablist">
-			<li role="presentation"><a class="cursor" aria-controls="home" role="tab" id="bt_scenarioThumbnailDisplay"><i class="fas fa-arrow-circle-left"></i></a></li>
+			<li role="presentation"><a class="cursor" role="tab" id="bt_scenarioThumbnailDisplay" aria-label="{{Retour à la liste}}"><i class="fas fa-arrow-circle-left"></i></a></li>
 			<li role="presentation" class="active"><a id="bt_generalTab" data-target="#generaltab" aria-controls="home" role="tab" data-toggle="tab"><i class="fas fa-tachometer-alt"></i> {{Général}} (ID : <span class="scenarioAttr" data-l1key="id"></span>)</a></li>
 			<li role="presentation"><a id="bt_scenarioTab" data-target="#scenariotab" aria-controls="profile" role="tab" data-toggle="tab"><i class="fas fa-filter"></i> {{Scénario}}</a></li>
 		</ul>

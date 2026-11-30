@@ -50,7 +50,7 @@ $repoList = [];
 									<div class="form-group">
 										<label class="col-xs-12"><i class="fas fa-tape"></i> {{Sauvegardes disponibles}}</label>
 										<div class="col-xs-12">
-											<select class="form-control" id="sel_restoreBackup"> </select>
+											<select class="form-control" id="sel_restoreBackup" aria-label="{{Sauvegardes disponibles}}"> </select>
 										</div>
 									</div>
 									<div class="form-group">
@@ -113,7 +113,7 @@ $repoList = [];
 						$div .= '<div class="form-group">';
 						$div .= '<label class="col-sm-6 col-xs-6">{{Envoi des sauvegardes}}</label>';
 						$div .= '<div class="col-sm-4 col-xs-6">';
-						$div .= '<input type="checkbox" class="configKey" data-l1key="' . $rkey . '::cloudUpload" />';
+						$div .= '<input type="checkbox" class="configKey" data-l1key="' . $rkey . '::cloudUpload" aria-label="{{Envoi des sauvegardes}}" />';
 						$div .= '</div>';
 						$div .= '</div>';
 						if (isset($value['scope']['hasRetentionDay']) && $value['scope']['hasRetentionDay']) {
@@ -127,7 +127,7 @@ $repoList = [];
 						$div .= '<div class="form-group">';
 						$div .= '<label class="col-xs-12"><i class="fas fa-tape"></i> {{Sauvegardes disponibles}}</label>';
 						$div .= '<div class="col-xs-12">';
-						$div .= '<select class="form-control sel_restoreCloudBackup" data-repo="' . $rkey . '">';
+						$div .= '<select class="form-control sel_restoreCloudBackup" data-repo="' . $rkey . '" aria-label="{{Sauvegardes disponibles}}">';
 						$div .= '<option>{{Chargement...}}</option>';
 						$div .= '</select>';
 						$div .= '</div>';

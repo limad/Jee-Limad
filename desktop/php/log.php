@@ -20,7 +20,7 @@ natcasesort($list_logfile);
 			<div class="input-group">
 				<span class="input-group-btn">
 					<span class="label-sm"> {{Log brut}}</span>
-					<input type="checkbox" id="brutlogcheck" />
+					<input type="checkbox" id="brutlogcheck" aria-label="{{Log brut}}" />
 					<input class="input-sm roundedLeft" id="in_searchGlobalLog" style="width : 200px;max-width: 20%;margin-left:5px;" placeholder="{{Rechercher}}" />
 					<button type="button" id="bt_resetGlobalLogSearch" class="btn btn-sm" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i></button>
 					<button type="button" class="btn btn-warning btn-sm" data-state="1" id="bt_globalLogStopStart"><i class="fas fa-pause"></i><span class="hidden-768"> {{Pause}}</span>
