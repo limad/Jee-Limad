@@ -33,7 +33,7 @@ ul.jeeComplete > li.jeeCompleteItem.active {
 }
 div.jeeToastContainer > div.jeeToast {
   border-radius: var(--border-radius) !important;
-  opacity: 0.9;
+  opacity: 1; /* lot 88 : 0.9 baissait le contraste */
 }
 div.jeeToastContainer > div.jeeToast:hover {
   cursor: pointer;
@@ -83,17 +83,22 @@ div.jeeToastContainer.toast-top-right,
 div.jeeToastContainer.toast-bottom-right {
  right:12px;
 }
+/* Lot 88 : fond assombri (40 %, avertissement 50 %) et texte blanc : 4,5:1 sur les 7 thèmes */
 div.jeeToastContainer > div.jeeToast.toast-info {
-  background-color: var(--al-info-color);
+  background-color: color-mix(in srgb, var(--al-info-color) 60%, #000);
+  color: #fff;
 }
 div.jeeToastContainer > div.jeeToast.toast-success {
-  background-color: var(--al-success-color);
+  background-color: color-mix(in srgb, var(--al-success-color) 60%, #000);
+  color: #fff;
 }
 div.jeeToastContainer > div.jeeToast.toast-warning {
-  background-color: var(--al-warning-color);
+  background-color: color-mix(in srgb, var(--al-warning-color) 50%, #000);
+  color: #fff;
 }
 div.jeeToastContainer > div.jeeToast.toast-danger {
-  background-color: var(--al-danger-color);
+  background-color: color-mix(in srgb, var(--al-danger-color) 60%, #000);
+  color: #fff;
 }
 
 

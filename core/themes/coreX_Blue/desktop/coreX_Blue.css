@@ -116,8 +116,6 @@ div.CodeMirror .CodeMirror-activeline-background { background: oklch(0.167 0.026
 div.CodeMirror .CodeMirror-matchingbracket { text-decoration: underline; color: oklch(0.835 0.164 84.0) !important; }
 
 /* Lot 84 : règles perdues le 17/06 (15d32ffae), rétablies telles qu'avant */
-div.jeeToastContainer > div.jeeToast.toast-info { color: var(--on-info-fg, #000) !important; }
-div.jeeToastContainer > div.jeeToast.toast-warning { color: var(--on-warning-fg, #212529) !important; }
 .timeCmd.label { background: rgb(from var(--bg-color) r g b / var(--timeCmd-bg-opacity)); }
 div.CodeMirror .CodeMirror-scrollbar-filler { background: transparent; }
 }

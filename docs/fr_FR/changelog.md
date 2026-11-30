@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.81 (Jee-Limad, branche alpha)
+
+## Accessibilité
+
+- Notifications : fond assombri (40 %, 50 % pour les avertissements), texte blanc et opacité pleine. Le texte atteint le contraste WCAG AA (4,5:1) pour les quatre niveaux dans les sept thèmes.
+
 # 4.5.3.80 (Jee-Limad, branche alpha)
 
 ## Accessibilité
