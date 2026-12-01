@@ -292,7 +292,7 @@ Desktop
   }
 
   #jeedomMenuBar li.navTime {
-    padding: 5px 0 0 !important;
+    padding: 0 !important; /* Lot 92 : 5px 0 0 -> 0, l'horloge et le nom tiennent en 2 x 24 px */
     margin: 0 !important;
     width: 90px;
   }
@@ -4553,7 +4553,7 @@ div.eqLogic-widget.editingMode .panelLink {
       border: 0 !important;
     }
     [data-page="administration"] ul.nav-tabs.nav-primary li {
-      min-width: 5%;
+      min-width: max(5%, 24px); /* Lot 92 : 24 px au moins (WCAG 2.5.8) */
       max-width: 60px;
       text-align: center;
     }
@@ -5340,6 +5340,11 @@ body[data-page="administration2"] .sidebar-tab-content .form-horizontal {
 #jeedomMenuBar .navTime > a {
   padding: 0;
   height: auto;
+  /* Lot 92 : cible de 24 px de haut au moins (WCAG 2.5.8), au lieu de 22 */
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 #jeedomMenuBar #horloge {
@@ -5351,6 +5356,13 @@ body[data-page="administration2"] .sidebar-tab-content .form-horizontal {
 #jeedomMenuBar #configName .cmdName {
   font-size: 12px;
   color: var(--txt-color);
+}
+
+/* Lot 92 : cases du moteur des tâches (15 px) : 5 px au-dessus et au-dessous, pour un cercle de 24 px libre autour
+   (WCAG 2.5.8) : le champ de pause du démon passe dessous en bureau, les cases s'empilent en mobile */
+#table_cron input[type="checkbox"] {
+  margin-top: 5px;
+  margin-bottom: 5px;
 }
 
 /* Help icon */

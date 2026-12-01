@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.84 (Jee-Limad, branche alpha)
+
+## Accessibilité
+
+- Zones cliquables d'au moins 24 px (WCAG 2.2, critère 2.5.8) : l'horloge et le nom de la box dans la barre de menu (22 → 24 px de haut), les onglets de la Configuration réduits à l'icône en petit écran (24 px de large au moins), et un espace autour des cases à cocher du Moteur des tâches.
+
 # 4.5.3.83 (Jee-Limad, branche alpha)
 
 ## Accessibilité
