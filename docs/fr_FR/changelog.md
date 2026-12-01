@@ -1,5 +1,12 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.86 (Jee-Limad, branche alpha)
+
+## Accessibilité
+
+- Lien « Aller au contenu » en tête de chaque page : invisible à la souris, il apparaît au premier appui sur Tab et place le focus au début du contenu, sans passer par la barre de menu (WCAG 2.4.1). Il reste valable après une navigation sans rechargement.
+- Repères de page : le menu principal est nommé, et la page DashX n'ouvre plus un second contenu principal dans le premier.
+
 # 4.5.3.85 (Jee-Limad, branche alpha)
 
 ## Accessibilité

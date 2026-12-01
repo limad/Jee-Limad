@@ -340,6 +340,8 @@ if ($htmlLang == '') $htmlLang = 'en-US';
 	if (!isConnect()) {
 		include_file('desktop', 'connection', 'php');
 	} else {
+		// Lot 94 : lien d'évitement, premier arrêt du clavier (WCAG 2.4.1)
+		echo '<a class="sr-only sr-only-focusable skipLink" href="#div_mainContainer">{{Aller au contenu}}</a>';
 		sendVarToJS([
 			'jeeFrontEnd.userProfils' => $_SESSION['user']->getOptions(),
 			'user_id' => $_SESSION['user']->getId(),
@@ -369,7 +371,7 @@ if ($htmlLang == '') $htmlLang = 'en-US';
 							<span class="icon-bar"></span>
 						</button>
 					</div>
-					<nav class="navbar-collapse collapse">
+					<nav class="navbar-collapse collapse" aria-label="{{Menu principal}}">
 						<ul class="nav navbar-nav">
 
 							<li class="cursor">
@@ -662,7 +664,7 @@ if ($htmlLang == '') $htmlLang = 'en-US';
 							<span class="icon-bar"></span>
 						</button>
 					</div>
-					<nav class="navbar-collapse collapse">
+					<nav class="navbar-collapse collapse" aria-label="{{Menu principal}}">
 						<ul class="nav navbar-nav">
 							<li><a href="index.php?v=d&p=system&rescue=1"><i class="fas fa-terminal"></i> {{Système}}</a></li>
 							<li><a href="index.php?v=d&p=database&rescue=1"><i class="fas fa-database"></i> {{Database}}</a></li>
@@ -677,7 +679,7 @@ if ($htmlLang == '') $htmlLang = 'en-US';
 				</div>
 			</header>
 		<?php } ?>
-		<main class="container-fluid" id="div_mainContainer">
+		<main class="container-fluid" id="div_mainContainer" tabindex="-1">
 			<div style="display: none;width : 100%" id="div_alert"></div>
 			<div id="div_pageContainer">
 				<?php

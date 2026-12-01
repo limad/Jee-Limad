@@ -124,6 +124,24 @@ Desktop
     /* halo entre l'élément et le contour : couleur du fond de page, ou du texte de l'en-tête d'un panneau coloré (lot 59) */
     box-shadow: 0 0 0 2px var(--jeedom-focus-halo) !important;
   }
+  /* Lot 94 : lien d'évitement « Aller au contenu », visible seulement au focus, au-dessus de la barre de menu */
+  a.skipLink.sr-only-focusable:is(:focus, :active) {
+    position: fixed;
+    top: 6px;
+    left: 6px;
+    z-index: 10000;
+    width: auto;
+    height: auto;
+    clip: auto;
+    padding: 8px 16px;
+    border-radius: 4px;
+    background: var(--bg-modal-color);
+    color: var(--txt-color);
+  }
+  /* cible du lien (tabindex="-1") : pas de contour autour de tout le contenu */
+  #div_mainContainer:focus {
+    outline: none;
+  }
   a,
   span.cursor > i,
   i.cursor {

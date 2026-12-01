@@ -317,6 +317,14 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   })
 
+  //Lot 94 : lien d'évitement : focus dans le contenu sans ajouter de hash à l'URL (les onglets lisent le hash)
+  document.addEventListener('click', function(event) {
+    var skip = event.target.closest?.('a.skipLink')
+    if (skip == null) return
+    event.preventDefault()
+    document.getElementById('div_mainContainer')?.focus()
+  })
+
   //Lot 63 : onglet cliqué (souris, clavier ou rappel du hash au chargement) ou focalisé, ramené dans la zone visible
   document.addEventListener('click', function(event) {
     var tab = event.target.closest?.('.nav-tabs > li > a')

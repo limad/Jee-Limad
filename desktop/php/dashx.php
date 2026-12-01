@@ -309,10 +309,10 @@ $i18n = $isEn ? [
         <button id="btn-delete-widget" type="button">Supprimer selection</button>
       </div>
     </section>
-    <nav id="tab-bar" class="tab-bar"></nav>
-    <main id="grid" class="dash-grid">
+    <nav id="tab-bar" class="tab-bar" aria-label="Pages du tableau de bord"></nav>
+    <div id="grid" class="dash-grid" role="region" aria-label="Widgets">
       <p class="loading-msg">Chargement...</p>
-    </main>
+    </div>
     <div id="more-info-overlay" class="more-info-overlay" hidden aria-modal="true" role="dialog">
       <div class="more-info-panel" id="more-info-panel">
         <header class="more-info-header">
