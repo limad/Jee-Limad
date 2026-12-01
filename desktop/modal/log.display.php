@@ -37,9 +37,9 @@ if(init('log','event') == 'event'){
   <div class="input-group pull-right">
     <span class="input-group-btn" style="display: inline;">
       <span class="label-sm">{{Log brut}}</span>
-      <input type="checkbox" id="brutlogcheck" />
+      <input type="checkbox" id="brutlogcheck" aria-label="{{Log brut}}" />
       <input class="input-sm roundedLeft" id="in_eventLogSearch" style="width : 200px;margin-left:5px;" placeholder="{{Rechercher}}" />
-      </a><a id="bt_resetLogSearch" class="btn btn-sm" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i>
+      </a><a id="bt_resetLogSearch" href="#" class="btn btn-sm" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i>
       <a class="btn btn-warning btn-sm" data-state="1" id="bt_eventLogStopStart"><i class="fas fa-pause"></i> {{Pause}}
       </a><a class="btn btn-success btn-sm" id="bt_logdisplaydownloadLog"><i class="fas fa-cloud-download-alt"></i> {{Télécharger}}
       </a><a class="btn btn-warning btn-sm" id="bt_logdisplayclearLog"><i class="fas fa-times"></i> {{Vider}}
@@ -47,7 +47,7 @@ if(init('log','event') == 'event'){
     </span>
   </div>
   <br/><br/>
-<pre id='pre_eventlog' style='overflow: auto; height: calc(100% - 110px); width:100%;'></pre>
+<pre id='pre_eventlog' tabindex="0" style='overflow: auto; height: calc(100% - 110px); width:100%;'></pre>
 </div>
 
 <script>
@@ -70,6 +70,7 @@ if(init('log','event') == 'event'){
   })
 
   document.getElementById('bt_resetLogSearch').addEventListener('click', function (event) {
+    event.preventDefault()
     document.getElementById('in_eventLogSearch').jeeValue('').triggerEvent('keyup')
   })
 

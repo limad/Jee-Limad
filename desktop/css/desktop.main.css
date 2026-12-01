@@ -168,6 +168,11 @@ Desktop
       border: 1px solid CanvasText !important;
     }
   }
+  /* Lot 98 : zones défilantes rendues focalisables (contenu de modale, journal) : contour intérieur au focus clavier */
+  :is(div.jeeDialogContent, pre)[tabindex="0"]:focus-visible {
+    outline: 2px solid var(--jeedom-focus-color);
+    outline-offset: -2px;
+  }
   a,
   span.cursor > i,
   i.cursor {

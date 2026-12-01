@@ -30,7 +30,7 @@ if (!isConnect()) {
   <tbody>
     <tr>
       <td class="mod_insertCmdValue_object">
-        <select class='form-control'>
+        <select class='form-control' aria-label="{{Objet}}">
           <?php echo jeeObject::getUISelectList(); ?>
         </select>
         <input class="form-control" placeholder="{{Filtre des objets}}">

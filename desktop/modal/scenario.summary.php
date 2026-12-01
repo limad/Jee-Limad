@@ -138,8 +138,8 @@ if (!jeeFrontEnd.md_scenarioSummary) {
             tr += '</select>'
             tr += '</td>'
             tr += '<td>'
-            tr += '<input type="checkbox" class="scenarioAttr" data-l1key="configuration" data-l2key="timeline::enable"> '
-            tr += ' <input class="scenarioAttr input-sm form-control" data-l1key="configuration" data-l2key="timeline::folder" style="width:80%;display:inline-block" placeholer="{{Dossier}}"/>';
+            tr += '<input type="checkbox" class="scenarioAttr" aria-label="{{Timeline}}" data-l1key="configuration" data-l2key="timeline::enable"> '
+            tr += ' <input class="scenarioAttr input-sm form-control" aria-label="{{Dossier de la timeline}}" data-l1key="configuration" data-l2key="timeline::folder" style="width:80%;display:inline-block" placeholer="{{Dossier}}"/>';
             tr += '</td>'
             tr += '<td>'
             tr += '<a class="btn btn-default tooltips btn-xs bt_summaryViewLog" title="{{Voir les logs}}"><i class="far fa-file"></i></a> '

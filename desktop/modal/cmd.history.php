@@ -30,7 +30,7 @@ sendVarToJs('jeephp2js.md_history_cmdId', $id);
 ?>
 
 <div id="md_history" class="md_history" data-modalType="md_history">
-  <button id="bt_toggleOptions" class="btn" style="position: absolute; right: 5px; top: 12px;z-index: 2;"><i class="fas fa-arrow-down"></i></button>
+  <button id="bt_toggleOptions" type="button" aria-label="{{Afficher ou masquer les options}}" class="btn" style="position: absolute; right: 5px; top: 12px;z-index: 2;"><i class="fas fa-arrow-down"></i></button>
   <div id="div_modalHistoryOptions">
     <div class="options col-lg-4" style="display:none">
       <div class="input-group input-group-sm">

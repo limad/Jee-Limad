@@ -43,7 +43,7 @@ sendVarToJs('jeephp2js.md_userRights_rights', utils::o2a($user));
     <div role="tabpanel" class="tab-pane active" id="tab_eqLogic">
       <div class="pull-right" style="width: 100%;text-align: right;">
         {{Appliquer aux éléments visibles}}:
-        <select id="eqSelectSet" class="input-sm" style="width: 25%;">
+        <select id="eqSelectSet" aria-label="{{Appliquer aux éléments visibles}}" class="input-sm" style="width: 25%;">
           <option value="n">{{Aucun}}</option>
           <option value="r">{{Visualisation}}</option>
           <option value="rx">{{Visualisation et exécution}}</option>

@@ -30,16 +30,16 @@ sendVarToJs('jeephp2js.md_scenarioLog_scId', init('scenario_id'));
   <div class="input-group pull-right">
     <span class="input-group-btn" style="display: inline;">
       <span class="label-sm">{{Log brut}}</span>
-      <input type="checkbox" id="brutlogcheck" />
+      <input type="checkbox" id="brutlogcheck" aria-label="{{Log brut}}" />
       <input class="input-sm roundedLeft" id="in_scenarioLogSearch" style="width : 200px;margin-left:5px;" placeholder="{{Rechercher}}" />
-      <a id="bt_resetScenarioLogSearch" class="btn btn-sm" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i>
+      <a id="bt_resetScenarioLogSearch" href="#" class="btn btn-sm" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i>
       </a><a class="btn btn-warning btn-sm" data-state="1" id="bt_scenarioLogStopStart"><i class="fas fa-pause"></i> {{Pause}}
       </a><a class="btn btn-success btn-sm" id="bt_scenarioLogDownload"><i class="fas fa-cloud-download-alt"></i> {{Télécharger}}
       </a><a class="btn btn-warning btn-sm roundedRight" id="bt_scenarioLogEmpty"><i class="fas fa-trash"></i> {{Vider}}</a>
     </span>
   </div>
   <br/><br/>
-  <pre id='pre_scenariolog'></pre>
+  <pre id='pre_scenariolog' tabindex="0"></pre>
 </div>
 
 <script>
@@ -61,6 +61,7 @@ if (!jeeFrontEnd.md_scenarioLog) {
 
   // Manage events outside parents delegations:
   document.getElementById('bt_resetScenarioLogSearch').addEventListener('click', function(event) {
+    event.preventDefault()
     document.getElementById('in_scenarioLogSearch').jeeValue('').triggerEvent('keyup')
   })
 

@@ -149,7 +149,7 @@ sendVarToJS([
     </div>
     <input class="form-control" placeholder="{{Rechercher}}" id="in_searchIconSelector">
     <div class="input-group-btn">
-      <a id="bt_resetIconSelectorSearch" class="btn roundedRight" style="width:30px" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i> </a>
+      <a id="bt_resetIconSelectorSearch" href="#" class="btn roundedRight" style="width:30px" aria-label="{{Vider le champ de recherche}}"><i class="fas fa-times"></i> </a>
     </div>
     <div id="bt_cancelConfirm" class="input-group-btn">
     </div>
@@ -572,6 +572,7 @@ include_file('3rdparty', 'tree/tree', 'js');
       jeeFrontEnd.md_iconSelector.iconTreeOnScroll();
     })
     document.getElementById('bt_resetIconSelectorSearch').addEventListener('click', function(event) {
+      event.preventDefault()
       document.getElementById('in_searchIconSelector').jeeValue('').triggerEvent('keyup')
     })
 

@@ -136,7 +136,7 @@ sendVarToJS([
               </div>
               <div class="form-group">
                 <div class="col-sm-7 col-sm-offset-3 eqLogicImg">
-                  <img class="img-responsive" src="<?php echo $eqLogic->getImage(); ?>" width="240px" style="min-height : 50px" />
+                  <img class="img-responsive" alt="{{Image de l'équipement}}" src="<?php echo $eqLogic->getImage(); ?>" width="240px" style="min-height : 50px" />
                 </div>
               </div>
             </div>	        

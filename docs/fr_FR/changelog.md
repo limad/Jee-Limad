@@ -1,5 +1,13 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.88 (Jee-Limad, branche alpha)
+
+## Accessibilité
+
+- Fenêtres modales : noms accessibles ajoutés aux champs, listes, images et boutons qui n'en avaient pas (case « Log brut » des journaux, cases et dossier « Timeline » du résumé des scénarios, licence et logo de « À propos », recherche par équipement, filtre de plugin du centre de messages, sélection des droits utilisateur, insertion de commande et de scénario, image de l'équipement, bouton d'options de l'historique, colonne de suppression des messages).
+- Boutons « Vider la recherche » des journaux et du sélecteur d'icônes atteignables au clavier.
+- Contenu des modales et journaux défilants focalisables au clavier pour pouvoir les faire défiler, avec un contour au focus.
+
 # 4.5.3.87 (Jee-Limad, branche alpha)
 
 ## Accessibilité

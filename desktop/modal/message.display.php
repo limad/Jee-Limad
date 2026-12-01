@@ -29,7 +29,7 @@ if ($selectPlugin != '') {
 
 <div id="md_messageDisplay" data-modalType="md_messageDisplay">
   <div class="input-group pull-right" style="display:inline-flex">
-    <select id="sel_plugin" class="form-control input-sm roundedLeft" style="width: 200px;">
+    <select id="sel_plugin" aria-label="{{Plugin}}" class="form-control input-sm roundedLeft" style="width: 200px;">
       <option value="" selected>{{Tout}}</option>
       <?php
       foreach ((message::listPlugin()) as $plugin) {
@@ -49,7 +49,7 @@ if ($selectPlugin != '') {
   <table class="table table-condensed dataTable" id="table_message" style="margin-top: 5px;">
     <thead>
       <tr>
-        <th data-sortable="false" data-filter="false" style="width:30px;"></th>
+        <th data-sortable="false" data-filter="false" style="width:30px;"><span class="sr-only">{{Supprimer}}</span></th>
         <th data-type="date" data-format="YYYY-MM-DD hh:mm:ss" style="width:150px;">{{Date et heure}}</th>
         <th style="width:20%;">{{Source}}</th>
         <th data-sortable="false" data-filter="false">{{Description}}</th>

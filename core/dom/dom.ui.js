@@ -1052,6 +1052,8 @@ const jeeDialog = (function() {
     if (_params.setContent) {
       const dialogContent = document.createElement('div')
       dialogContent.addClass('jeeDialogContent')
+      //Lot 98 : contenu d'une modale principale = zone défilante, focalisable pour défiler au clavier
+      if (_params.isMainDialog) dialogContent.setAttribute('tabindex', '0')
       if (_params.message != undefined && _params.message !== '') {
         dialogContent.innerHTML = '<div>' + _params.message + '</div>'
       }

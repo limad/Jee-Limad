@@ -20,7 +20,7 @@ if (!isConnect()) {
 }
 ?>
 <center>
-  <select id="mod_insertScenariocValue_value" class="form-control">
+  <select id="mod_insertScenariocValue_value" aria-label="{{Scénario}}" class="form-control">
     <?php
       $scenarioList = scenario::allOrderedByGroupObjectName();
       $options = '';
