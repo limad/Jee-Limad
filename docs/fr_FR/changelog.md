@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.87 (Jee-Limad, branche alpha)
+
+## Accessibilité
+
+- Mode à fort contraste de Windows (couleurs forcées) : les cases à cocher et boutons radio retrouvent le rendu du système (les cases non cochées étaient invisibles, les cochées sans cadre), l'onglet actif est souligné en couleur de sélection, et les fenêtres modales et listes déroulantes ont une bordure. Aucun changement hors de ce mode.
+
 # 4.5.3.86 (Jee-Limad, branche alpha)
 
 ## Accessibilité

@@ -142,6 +142,32 @@ Desktop
   #div_mainContainer:focus {
     outline: none;
   }
+  /* Lot 95 : mode à fort contraste de Windows (couleurs forcées). Sans effet hors de ce mode.
+     !important en couche base : l'emporte sur les thèmes (couche theme) et sur desktop.fix.css (hors couche).
+     - cases et boutons radio dessinés en CSS (fond + coche ::after) : le fond est supprimé, la case non cochée
+       disparaissait et la cochée n'avait plus de cadre -> rendu natif du système ;
+     - onglet actif signalé par un fond et un soulignement colorés, remplacés par la même couleur que les autres
+       -> soulignement épais en couleur de sélection ;
+     - modales jeeDialog et listes déroulantes sans bordure : bords invisibles -> bordure en couleur du texte. */
+  @media (forced-colors: active) {
+    input[type=checkbox],
+    input[type=radio] {
+      appearance: auto !important;
+    }
+    input[type=checkbox]::after,
+    input[type=radio]::after {
+      content: none !important;
+    }
+    .nav-tabs > li.active > a,
+    .nav-tabs > li.active > a:focus,
+    .nav-tabs > li.active > a:hover {
+      border-bottom: 4px solid Highlight !important;
+    }
+    .jeeDialog,
+    select.form-control {
+      border: 1px solid CanvasText !important;
+    }
+  }
   a,
   span.cursor > i,
   i.cursor {
