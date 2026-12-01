@@ -1082,7 +1082,9 @@ const jeeDialog = (function() {
         if (buttonEL.getAttribute('data-type') === 'confirm') {
           _container.addEventListener('keyup', function(event) {
             if (event.key !== 'Enter') return
-            if (event.target.getAttribute('data-type') === 'confirm') return //Avoid double call with button focused
+            //Lot 98b : Entrée sur un autre bouton ou un lien (Annuler, « Vider la recherche »…) = l'action de cet élément,
+            //pas la validation de la modale ; le bouton Valider garde son propre clic (pas de double appel)
+            if (event.target.closest('button, a[href], [role="button"]')) return
             event.preventDefault()
             event.target.closest('div.jeeDialog').querySelector('button[data-type="confirm"]')?.click()
           })

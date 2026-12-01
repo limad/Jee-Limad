@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.89 (Jee-Limad, branche alpha)
+
+## Accessibilité
+
+- Fenêtres modales avec bouton « Valider » : la touche Entrée sur un autre bouton ou un lien (Annuler, « Vider la recherche »…) déclenche ce bouton au lieu de valider la fenêtre. Entrée dans un champ et sur « Valider » valide toujours.
+
 # 4.5.3.88 (Jee-Limad, branche alpha)
 
 ## Accessibilité
