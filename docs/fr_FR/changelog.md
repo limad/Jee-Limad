@@ -1,5 +1,12 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.85 (Jee-Limad, branche alpha)
+
+## Accessibilité
+
+- Page de connexion : chaque champ est relié à son libellé (identifiant, mot de passe, code à 2 facteurs, « Enregistrer cet ordinateur », mot de passe perdu et réinitialisation), l'identifiant et le mot de passe sont proposés au remplissage automatique (`autocomplete`), le bouton œil a un nom (« Afficher / Masquer le mot de passe ») et un état, le formulaire est le contenu principal de la page, et les liens « J'ai perdu mon mot de passe » et « Retour » sont atteignables au clavier.
+- Bouton « Connexion » : texte foncé sur le vert (contraste 1,9 → 7,6:1).
+
 # 4.5.3.84 (Jee-Limad, branche alpha)
 
 ## Accessibilité

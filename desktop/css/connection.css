@@ -320,6 +320,11 @@ select:-webkit-autofill {
   transition: background 0.25s;
 }
 
+/* Texte foncé sur le vert : 7,6:1 (le blanc donnait 1,9:1, WCAG 1.4.3) */
+.veen button.dark {
+  color: #1f2933;
+}
+
 .veen button:is(:hover, :active),
 .veen button.dark:hover {
   background: #82b700;

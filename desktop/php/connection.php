@@ -7,7 +7,7 @@ if ($productConnectionImage != '' && strpos($productConnectionImage, '://') === 
 $mbState = config::byKey('mbState');
 ?>
 <div id="wrap">
-	<div class="bodyLogin">
+	<main class="bodyLogin">
 		<div class="veen animated zoomIn">
 			<div class="login-btn splits">
 				<h3 id="titre_login_btn"><?php echo config::byKey('product_name') ?: 'Jeedom'; ?></h3>
@@ -27,30 +27,30 @@ $mbState = config::byKey('mbState');
 							?>
 						</h3>
 						<div class="mail">
-							<label>{{Nom d'utilisateur}}</label>
-							<input type="text" id="in_login_username">
+							<label for="in_login_username">{{Nom d'utilisateur}}</label>
+							<input type="text" id="in_login_username" autocomplete="username">
 						</div>
 						<div class="passwd">
-							<label>{{Mot de passe}}</label>
+							<label for="in_login_password">{{Mot de passe}}</label>
 							<div class="input-group">
-								<input type="password" id="in_login_password">
+								<input type="password" id="in_login_password" autocomplete="current-password">
 								<span class="input-group-btn">
-									<button type="button" class="btn btn-default form-control bt_showPassConnection roundedRight"><i class="fas fa-eye"></i></button>
+									<button type="button" class="btn btn-default form-control bt_showPassConnection roundedRight" aria-label="{{Afficher le mot de passe}}" aria-pressed="false" data-label-show="{{Afficher le mot de passe}}" data-label-hide="{{Masquer le mot de passe}}"><i class="fas fa-eye" aria-hidden="true"></i></button>
 								</span>
 							</div>
 						</div>
 						<div class="passwd hidden" id="div_twoFactorCode">
-							<label>{{Code à 2 facteurs}}</label>
-							<input type="text" id="in_twoFactorCode" autocomplete="off">
+							<label for="in_twoFactorCode">{{Code à 2 facteurs}}</label>
+							<input type="text" id="in_twoFactorCode" autocomplete="one-time-code" inputmode="numeric">
 						</div>
 						<div class="checkbox">
-							<input type="checkbox" id="cb_storeConnection" /><label>{{Enregistrer cet ordinateur}}</label>
+							<input type="checkbox" id="cb_storeConnection" /><label for="cb_storeConnection">{{Enregistrer cet ordinateur}}</label>
 						</div>
 						<div class="submit center">
 							<button class="dark btn-lg" id="bt_login_validate"><i class="fas fa-sign-in-alt"></i> {{Connexion}}</button>
 						</div>
 						<div class="submit center">
-							<a class="btn" id="bt_go_to_lostpassword">{{J'ai perdu mon mot de passe}}</a>
+							<a href="#" class="btn" id="bt_go_to_lostpassword">{{J'ai perdu mon mot de passe}}</a>
 						</div>
 					</form>
 				</div>
@@ -58,14 +58,14 @@ $mbState = config::byKey('mbState');
 					<form onsubmit="return false;">
 						<h3>{{Mot de passe perdu}}</h3>
 						<div class="mail">
-							<label>{{Nom d'utilisateur}}</label>
-							<input type="text" id="in_lostpassword_username">
+							<label for="in_lostpassword_username">{{Nom d'utilisateur}}</label>
+							<input type="text" id="in_lostpassword_username" autocomplete="username">
 						</div>
 						<div class="submit center">
 							<button class="dark btn-lg" id="bt_ask_password"><i class="fas fa-unlock-alt"></i> {{Recevoir un lien de réinitialisation}}</button>
 						</div>
 						<div class="submit center">
-							<a class="btn bt_go_to_login"><i class="fas fa-arrow-left"></i> {{Retour à la page de connexion}}</a>
+							<a href="#" class="btn bt_go_to_login"><i class="fas fa-arrow-left"></i> {{Retour à la page de connexion}}</a>
 						</div>
 						<?php if ($mbState == 0 && config::byKey('doc::base_url', 'core') != '') { ?>
 							<div class="resetPassword center">
@@ -78,18 +78,18 @@ $mbState = config::byKey('mbState');
 					<form onsubmit="return false;">
 						<h3>{{Réinitialiser le mot de passe}}</h3>
 						<div class="passwd">
-							<label>{{Nouveau mot de passe}}</label>
+							<label for="in_reset_password">{{Nouveau mot de passe}}</label>
 							<input type="password" autocomplete="new-password" id="in_reset_password">
 						</div>
 						<div class="passwd">
-							<label>{{Confirmer le mot de passe}}</label>
+							<label for="in_reset_passwordToo">{{Confirmer le mot de passe}}</label>
 							<input type="password" autocomplete="new-password" id="in_reset_passwordToo">
 						</div>
 						<div class="submit center">
 							<button class="dark btn-lg" id="bt_reset_password"><i class="fas fa-check"></i> {{Changer le mot de passe}}</button>
 						</div>
 						<div class="submit center">
-							<a class="btn bt_go_to_login"><i class="fas fa-arrow-left"></i> {{Retour à la page de connexion}}</a>
+							<a href="#" class="btn bt_go_to_login"><i class="fas fa-arrow-left"></i> {{Retour à la page de connexion}}</a>
 						</div>
 					</form>
 				</div>
@@ -135,7 +135,7 @@ $mbState = config::byKey('mbState');
 				</div>
 			</div>
 		</div>
-	</div>
+	</main>
 	<?php if ($mbState == 0) { ?>
 		<button class="btn_help animated bounceInUp" onclick="window.open('<?= jeedom::getDocUrl('premiers-pas') ?>')">
 			?

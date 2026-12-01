@@ -262,6 +262,7 @@ document.getElementById('wrap')?.addEventListener('click', function(event) {
   }
 
   if (_target = event.target.closest('#bt_go_to_lostpassword')) {
+    event.preventDefault()
     jeeP.goToLostPassword()
     return
   }
@@ -272,6 +273,7 @@ document.getElementById('wrap')?.addEventListener('click', function(event) {
   }
 
   if (_target = event.target.closest('.bt_go_to_login')) {
+    event.preventDefault()
     jeeP.goToLogin()
     return
   }
@@ -348,11 +350,11 @@ document.getElementById('wrap')?.addEventListener('click', function(event) {
     const _el = _target
     const input = _el.closest('.input-group').querySelector('input')
 
-    if (input.getAttribute('type') === 'password') {
-      input.setAttribute('type', 'text')
-    } else {
-      input.setAttribute('type', 'password')
-    }
+    const shown = input.getAttribute('type') === 'password'
+    input.setAttribute('type', shown ? 'text' : 'password')
+    _el.setAttribute('aria-pressed', shown ? 'true' : 'false')
+    const label = _el.getAttribute(shown ? 'data-label-hide' : 'data-label-show')
+    if (label) _el.setAttribute('aria-label', label)
 
     const icon = _el.querySelector('.fas')
     if (icon.classList.contains('fa-eye-slash')) {
