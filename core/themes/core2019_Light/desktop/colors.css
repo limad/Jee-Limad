@@ -144,4 +144,9 @@ colors Light
   --panel-default-title: hsl(240 3.6% 38%);
   /* Lot 56 (4.5.3.54) : texte .warning (ex. #emptyModeWarning) : 1,9 -> 6,3 sur rgb(240,241,242) */
   --al-warning-text: color-mix(in srgb, var(--al-warning-color) 50%, black);
+  /* Lot 99 (4.5.3.90) : journal de scénario sur rgb(240,241,242) : succès 2,57 -> 4,61, info 4,09 -> 4,64 ;
+     titre de modale (fond rgb(30,30,30)) : (action) 2,34 -> 4,62 */
+  --log-success-text: #3a7a3a;
+  --log-info-text: #386fa7;
+  --title-warning-text: #b77a1e;
 }

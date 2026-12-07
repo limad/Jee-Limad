@@ -136,6 +136,12 @@ colors Dark
   --panel-warning-fg: rgb(20 20 20); /* 2.68 -> 5.51 sur rgb(195,125,40) */
   /* Lot 57 (4.5.3.55) : texte d'avertissement (.warning, .text-warning) : 4,44 -> 5,3 sur rgb(38,40,40) */
   --al-warning-text: hsl(33 70% 50%);
+  /* Lot 99 (4.5.3.90) : journal de scénario sur rgb(33,33,33) : succès 3,37 -> 4,63, info 3,0 -> 4,62 ;
+     titre de modale (fond rgb(205,205,205)) : (action) 1,76 -> 4,62, (info) 2,86 -> 4,61 */
+  --log-success-text: #3c9c49;
+  --log-info-text: #498fc6;
+  --title-warning-text: #794c15;
+  --title-info-text: #3a587c;
   /* Lot 58 : contour du focus clavier : 2,8 -> 6 et plus sur la barre de navigation */
   --jeedom-focus-color: hsl(207 70% 62%);
 }

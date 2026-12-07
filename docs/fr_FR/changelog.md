@@ -1,5 +1,14 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.90 (Jee-Limad, branche alpha)
+
+## Accessibilité
+
+- Journal d'exécution des scénarios (thèmes core2019) : textes verts « succès » et bleus « info » assez contrastés (4,6:1 au lieu de 2,6 à 4,1).
+- Titre de « Configuration commande » (thèmes core2019) : « (action) » et « (info) » lisibles sur la barre de titre (4,6:1 au lieu de 1,8 à 2,9).
+- Résumé des scénarios : case « Timeline » écartée de la liste voisine pour être plus facile à atteindre.
+- Les autres thèmes gardent leurs couleurs.
+
 # 4.5.3.89 (Jee-Limad, branche alpha)
 
 ## Accessibilité

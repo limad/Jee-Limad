@@ -173,6 +173,25 @@ Desktop
     outline: 2px solid var(--jeedom-focus-color);
     outline-offset: -2px;
   }
+  /* Lot 99 : journal de scénario (textes « succès » et « info ») et type de commande « (action) » / « (info) » du
+     titre de « Configuration commande » sous 4,5:1 en core2019 : couleurs du thème (--log-*-text, --title-*-text),
+     repli sur la couleur actuelle pour les autres thèmes. Case « Timeline » du résumé des scénarios écartée de la
+     liste « Log » voisine (cible de 24 px). */
+  #pre_scenariolog .success {
+    color: var(--log-success-text, var(--al-success-color)) !important;
+  }
+  #pre_scenariolog .info {
+    color: var(--log-info-text, var(--al-primary-color)) !important;
+  }
+  .jeeDialogTitle .cmdName em.warning {
+    color: var(--title-warning-text, var(--al-warning-text, var(--al-warning-color))) !important;
+  }
+  .jeeDialogTitle .cmdName em.info {
+    color: var(--title-info-text, var(--al-info-color)) !important;
+  }
+  #md_scenarioSummary input[data-l2key="timeline::enable"] {
+    margin: 0 6px 0 8px;
+  }
   a,
   span.cursor > i,
   i.cursor {
