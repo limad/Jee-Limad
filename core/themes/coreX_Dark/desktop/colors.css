@@ -142,4 +142,10 @@ Neutral dark background with Bootstrap 5.3 semantic accents
   --dropdown-item-hover-fg: oklch(0.70 0.16 260.2);
   /* Lot 57 (4.5.3.55) : étiquette d'objet sans couleur (.labelObjectHuman) : 4,3 -> 5,2 */
   --objectBkgd-color: oklch(0.53 0.229 260.2);
+  /* Lot 99 bis (4.5.3.91) : journal de scénario (succès, info) et type de commande du titre de modale
+     ((action), (info)) >= 4,5:1 */
+  --log-success-text: #1a945c; /* 3,95 -> 4,64 sur #171717 */
+  --log-info-text: #287dfd; /* 3,95 -> 4,65 sur #171717 */
+  --title-warning-text: #806000; /* 1,29 -> 4,64 sur #e5e5e5 */
+  --title-info-text: #076f84; /* 1,55 -> 4,61 sur #e5e5e5 */
 }

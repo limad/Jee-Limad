@@ -134,4 +134,9 @@ Neutral light background with Bootstrap 5.3 semantic accents
   --btn-warning-fg: rgb(20 20 20); /* 3.6 -> 11.3 sur rgb(255,193,8) */
   /* Lot 56 (4.5.3.54) : texte .warning (ex. #emptyModeWarning) : 1,56 -> 5,6 sur rgb(250,250,250) */
   --al-warning-text: color-mix(in srgb, var(--al-warning-color) 50%, black);
+  /* Lot 99 bis (4.5.3.91) : journal de scénario (succès, info) et type de commande du titre de modale
+     ((action), (info)) >= 4,5:1 */
+  --log-success-text: #178251; /* 4,34 -> 4,63 sur #fafafa */
+  --log-info-text: #0567fd; /* 4,35 -> 4,61 sur #fafafa */
+  --title-warning-text: #a37b05; /* 3,05 -> 4,6 sur #171717 */
 }

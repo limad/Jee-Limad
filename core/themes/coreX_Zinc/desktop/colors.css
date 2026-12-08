@@ -154,4 +154,8 @@ Tailwind zinc-950 base, blue-500 accent, semantic Tailwind dark-mode palette
   --panel-primary-fg: rgb(20 20 20); /* 3.64 -> 5.06 sur rgb(59,131,246) */
   /* Lot 57 (4.5.3.55) : étiquette d'objet sans couleur (.labelObjectHuman) : 3,7 -> 5,2 */
   --objectBkgd-color: oklch(0.54 0.187 259.6);
+  /* Lot 99 bis (4.5.3.91) : journal de scénario (succès, info) et type de commande du titre de modale
+     ((action), (info)) >= 4,5:1 */
+  --title-warning-text: #6e5802; /* 1,04 -> 4,64 sur #d4d4d8 */
+  --title-info-text: #08618a; /* 1,91 -> 4,6 sur #d4d4d8 */
 }

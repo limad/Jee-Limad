@@ -1,5 +1,11 @@
 # Changelog Jeedom V4.5
 
+# 4.5.3.91 (Jee-Limad, branche alpha)
+
+## Accessibilité
+
+- Thèmes coreX (sombre, clair, bleu, zinc) et tailwind : textes « succès » et « info » du journal d'exécution des scénarios, et « (action) » / « (info) » du titre de « Configuration commande », assez contrastés (4,6:1 au lieu de 1,0 à 4,4), même teinte qu'avant.
+
 # 4.5.3.90 (Jee-Limad, branche alpha)
 
 ## Accessibilité
